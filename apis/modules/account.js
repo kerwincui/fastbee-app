@@ -17,9 +17,10 @@ export function uploadAvatar(data) {
 }
 
 //用户密码重置
-export function updateUserPwd(oldPassword, newPassword) {
+export function updateUserPwd(data) {
 	return http.request({
-		url: '/system/user/profile/updatePwd?oldPassword=' + oldPassword + '&newPassword=' + newPassword,
+		url: '/system/user/profile/updatePwd',
 		method: 'put',
+		data: data
 	})
 }

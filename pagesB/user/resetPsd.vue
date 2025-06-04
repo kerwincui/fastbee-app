@@ -5,21 +5,21 @@
 				<u-form-item prop="oldPsd" label="旧密码" borderBottom>
 					<view class="item-right" slot="right">
 						<u--input v-model="passwordForm.oldPsd" clearable border="none" inputAlign="right" password
-							 placeholder="请输入旧密码"></u--input>
+							placeholder="请输入旧密码"></u--input>
 						<u-icon name="arrow-right"></u-icon>
 					</view>
 				</u-form-item>
 				<u-form-item prop="newPsd" label="新密码" borderBottom>
 					<view class="item-right" slot="right">
 						<u--input v-model="passwordForm.newPsd" clearable border="none" inputAlign="right" password
-							 placeholder="请输入新密码"></u--input>
+							placeholder="请输入新密码"></u--input>
 						<u-icon name="arrow-right"></u-icon>
 					</view>
 				</u-form-item>
 				<u-form-item prop="confirmPsd" label="确认密码" borderBottom>
 					<view class="item-right" slot="right">
 						<u--input v-model="passwordForm.confirmPsd" clearable border="none" inputAlign="right" password
-							 placeholder="请确认新密码"></u--input>
+							placeholder="请确认新密码"></u--input>
 						<u-icon name="arrow-right"></u-icon>
 					</view>
 				</u-form-item>
@@ -87,21 +87,24 @@
 			//调用修改密码接口
 			submit() {
 				this.$refs.form.validate().then(res => {
-
-					this.$api.account.updateUserPwd(this.passwordForm.oldPsd, this.passwordForm.newPsd).then(
-					res => {
-						if (res.code == 200) {
-							uni.showToast({
-								title: '保存成功',
-								icon: 'success',
-								success: () => {
-									uni.navigateBack()
-								}
-							});
-						} else {
-							this.$u.toast(res.msg);
-						}
-					}).catch(err => {
+					const params = {
+						oldPassword: this.passwordForm.oldPsd,
+						newPassword: this.passwordForm.newPsd
+					}
+					this.$api.account.updateUserPwd(params).then(
+						res => {
+							if (res.code == 200) {
+								uni.showToast({
+									title: '保存成功',
+									icon: 'success',
+									success: () => {
+										uni.navigateBack()
+									}
+								});
+							} else {
+								this.$u.toast(res.msg);
+							}
+						}).catch(err => {
 						this.$u.toast(res.msg);
 					})
 				})
