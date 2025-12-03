@@ -1,11 +1,11 @@
-![图片](https://oscimg.oschina.net/oscnet/up-972dea7b54eca705dcc8bf2fe0680b12c09.png)
+[![gitee投票](./images/banner1.png)](https://gitee.com/activity/2025opensource?ident=IKKZS9)
 
-![图片](https://oscimg.oschina.net/oscnet/up-6d89f1558797a9becf07c20f92c1407a13a.png)
 
 |微信小程序|安卓|IOS|H5|Vue2|
 |:---:|:---:|:---:|:---:|:---:|
 |√|√|√|√|√|
 
+---
 
 ### 一、项目介绍
 1. 项目使用uniapp开发，适配微信小程序、安卓、IOS和H5，其他平台未测试。
@@ -13,7 +13,7 @@
 3. 组件使用easycom模式，只要组件安装在项目的components目录下或uni_modules目录下，并符合components/组件名称/组件名称.vue目录结构。就可以不用引用、注册，直接在页面中使用。
 4. 开发工具为Hbuilder3.3以上版本。
 
-
+---
 
 ###	二、项目结构
 
@@ -49,6 +49,8 @@
 ├─mainfest.json         // 各个平台的配置信息
 ```
 
+---
+
 ### 三、基本配置
 1. 打开根目录的mainfest.json文件, 基础配置中 AppId改为自己的 [uni-app应用标识](https://ask.dcloud.net.cn/article/35907)，微信小程序配置中，AppId改为自己的 [微信小程序AppId](https://mp.weixin.qq.com/) 。
 
@@ -82,6 +84,8 @@
 * H5端使用ws(未加密)或者wss(加密)协议
 * 微信小程序和App端使用wxs协议，同时需要配置域名，App端使用wss连接失败，可能跟mqtt.js版本有关系。
 
+---
+
 ### 四、Mqtt协议
 |协议  |一般使用端口 |说明               |
 |:-----|:----------|:------------------|
@@ -92,11 +96,15 @@
 | wxs  | 8084端口   | 微信小程序连接，微信小程序端使用，通过代理访问8083端口|
 | alis | 8084端口   | 支付宝小程序连接，支付宝小程序端使用，通过代理访问8083端口|
 
+---
+
 ### 五、使用说明
 1. 项目使用uChart图表，部分图标启用canvas2d模式，解决小程序层级过高及拖拽卡顿问题。微信开发工具中图表显示会有问题，发布后正常显示。
 2. 微信小程序支持多设备配网，mainfest.json微信小程序配置中要启用位置接口才能使用。微信小程序端配网需要使用真机调试。
 3. 微信小程序视频需要向微信官方申请权限，Android 和 IOS 需要用Wap2App 方式打包，播放器暂时不支持原生App。
 4. 项目天气预报使用的是心知天气API需要自行前往官网申请（小程序配置心知天气域名），也可以使用其他天气API，但需要调整一下weather的数据（已自定义组件）,由于某些浏览器原因，为保证H5正常运行，可以申请腾讯地图key来定位。
+
+---
 
 ### 六、设备配网 / 扫码添加设备
 1. 有两种情况：第一种是系统不存在该设备，配网或扫码后会新建设备到用户账号下；第二种是系统已存在该设备，配网或扫码后是关联设备到用户账号下。
@@ -114,6 +122,8 @@
 }
 ```
 
+---
+
 ### 七、相关文档
 [uView2.0文档 >>](https://www.uviewui.com/components/intro.html) <br />
 [uniapp文档 >>](https://uniapp.dcloud.io/tutorial/)  <br />
@@ -121,5 +131,13 @@
 [uChart2.0文档 >>](https://www.ucharts.cn/v2/#/guide/index) <br />
 [Wap2App打包](https://code.wumei.live/ultimate/wumei-smart/-/wikis/Wap2App打包)
 
+---
+
 ### 八、项目运行
 运行前先跑 npm install 下载所需要的依赖包！
+
+### 九、部分图片
+
+![图片](https://oscimg.oschina.net/oscnet/up-972dea7b54eca705dcc8bf2fe0680b12c09.png)
+
+![图片](https://oscimg.oschina.net/oscnet/up-6d89f1558797a9becf07c20f92c1407a13a.png)
