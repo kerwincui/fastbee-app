@@ -12,10 +12,11 @@
 2. UI框架使用uView2.0。
 3. 组件使用easycom模式，只要组件安装在项目的components目录下或uni_modules目录下，并符合components/组件名称/组件名称.vue目录结构。就可以不用引用、注册，直接在页面中使用。
 4. 开发工具为Hbuilder3.3以上版本。
+5. **项目运行**：运行前先跑 npm install 下载所需要的依赖包！
 
 ---
 
-###	二、项目结构
+### 二、项目结构
 
 ```
 ├─apis                  // 接口管理
@@ -133,10 +134,8 @@
 
 ---
 
-### 八、项目运行
-运行前先跑 npm install 下载所需要的依赖包！
 
-### 九、部分图片
+### 八、部分图片
 
 ![图片](https://oscimg.oschina.net/oscnet/up-972dea7b54eca705dcc8bf2fe0680b12c09.png)
 
