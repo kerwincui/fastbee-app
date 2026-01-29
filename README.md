@@ -1,5 +1,3 @@
-[![gitee投票](https://gitee.com/beecue/fastbee/raw/master/images/banner1.png)](https://gitee.com/activity/2025opensource?ident=IKKZS9)
-
 
 |微信小程序|安卓|IOS|H5|Vue2|
 |:---:|:---:|:---:|:---:|:---:|
