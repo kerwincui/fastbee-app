@@ -304,7 +304,7 @@ export default {
 		// 微信登录
 		async handleWeChatLogin() {
 			uni.showLoading({
-				title: this.$tt('common.loggingIn'),
+				title: '登录中',
 				mask: true,
 			});
 			try {
@@ -314,7 +314,7 @@ export default {
 				});
 				// 校验 loginRes code 是否存在
 				if (!loginRes || !loginRes.code) {
-					throw new Error(this.$tt('login.noCode'));
+					throw new Error('获取Code失败');
 				}
 				console.log('用户授权成功', loginRes);
 				const authResult = loginRes.authResult || {};
@@ -327,7 +327,7 @@ export default {
 					unionId: authResult.unionid,
 				};
 				const res = await uni.request({
-					url: envConfig.API_URL + '/wechat/mobileLogin',
+					url: projectConfig.baseUrl + '/wechat/mobileLogin',
 					method: 'POST',
 					data: requestData,
 					header: {
@@ -349,11 +349,11 @@ export default {
 						});
 					}
 				} else {
-					throw new Error(backendData.msg || this.$tt('login.loginRequestFailed'));
+					throw new Error(backendData.msg || '登录请求异常');
 				}
 			} catch (err) {
 				console.error('微信登录流程异常：', err);
-				uni.$u.toast(err.message || this.$tt('login.loginFailed'));
+				uni.$u.toast(err.message || '登录失败，请重试');
 			} finally {
 				uni.hideLoading();
 			}
