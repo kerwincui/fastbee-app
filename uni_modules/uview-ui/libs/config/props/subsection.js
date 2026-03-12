@@ -12,7 +12,7 @@ export default {
     subsection: {
         list: [],
         current: 0,
-        activeColor: '#3c9cff',
+        activeColor: '#486FF2',
         inactiveColor: '#303133',
         mode: 'button',
         fontSize: 12,

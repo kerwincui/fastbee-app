@@ -326,7 +326,7 @@
 				position: relative;
 
 				&__item {
-					padding: 0 11px;
+					padding-right: 22px;
 					@include flex;
 					align-items: center;
 					justify-content: center;
