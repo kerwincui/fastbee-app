@@ -12,17 +12,17 @@
 					<view v-else style="margin-right: 20rpx; width: 100%;">
 						<!-- #ifndef APP-NVUE -->
 						<u-input :customStyle="{ padding: '6rpx 18rpx'}" v-model="queryParams.jobName"
-							placeholder="请输入定时名称" shape="circle" @clear="handleClearSearch" clearable>
+							:placeholder="$tt('timing.timingName')" shape="circle" @clear="handleClearSearch" clearable>
 						<!-- #endif -->
 							<!-- #ifdef APP-NVUE -->
 							<u--input :customStyle="{ padding: '6rpx 18rpx'}" v-model="queryParams.jobName"
-								placeholder="请输入定时名称" shape="circle" @clear="handleClearSearch" clearable>
+								:placeholder="$tt('timing.timingName')" shape="circle" @clear="handleClearSearch" clearable>
 							<!-- #endif -->
 								<template slot="prefix">
 									<u-icon name="search" size="22" @click="isSearch = false"></u-icon>
 								</template>
 								<template slot="suffix">
-									<u-button text="搜索" type="primary" shape="circle" size="mini"
+									<u-button :text="$tt('timing.search')" type="primary" shape="circle" size="mini"
 										@click="handleSearch"></u-button>
 								</template>
 						<!-- #ifndef APP-NVUE -->
@@ -54,11 +54,11 @@
 					</view>
 
 					<view class="cond" v-html="formatCronDisplay(item)"></view>
-					<view class="cond">{{getActionMun(item.actions)}} 个任务</view>
+					<view class="cond">{{$tt('timing.taskCount').replace('{0}', getActionMun(item.actions))}}</view>
 
 					<view class="bottom-wrap" @tap.stop>
 						<u--text lines="1" prefixIcon="/static/scene/once.png"
-							iconStyle="width: 14px;height: 14px;margin-right: 3px;" size="13" text="执行一次"
+							iconStyle="width: 14px;height: 14px;margin-right: 3px;" size="13" :text="$tt('timing.executeOnce')"
 							color='#3C9CFF' lineHeight="16" @click="handleRunOne(item)"></u--text>
 						<u-switch v-model="item.status" @change="handleSwitchStatus(item)" activeValue="0"
 							inactiveValue="1" activeColor="#3C9CFF" inactiveColor="#dbdbdb" size="18"></u-switch>
@@ -66,15 +66,15 @@
 				</view>
 			</view>
 
-			<u-loadmore :status="loadmoreStatus" v-if="total > queryParams.pageSize" loading-text="努力加载中..."
-				loadmoreText="点击我加载更多" nomoreText="实在没有了" marginTop="20" @loadmore="loadMoreLogs" />
+			<u-loadmore :status="loadmoreStatus" v-if="total > queryParams.pageSize" :loadingText="$tt('timing.effortLoading')"
+				:loadmoreText="$tt('timing.loadMore')" :nomoreText="$tt('timing.nothing')" marginTop="20" @loadmore="loadMoreLogs" />
 		</view>
 
 		<u-loading-page :loading="loading" loadingText="fastbee.cn" bg-color="#eef3f7"></u-loading-page>
 
 		<view class="other">
 			<u-empty mode="data" :show="total === 0" icon="/static/common/empty.png" marginTop="60"
-				text="数据为空"></u-empty>
+				:text="$tt('timing.emptyData')"></u-empty>
 
 			<u-modal :show="isModal" :title="modalTitle" :content="modalContent" @confirm="modalConfirm"
 				@cancel="modalCancle" :showCancelButton="true"></u-modal>
@@ -116,15 +116,15 @@
 				// 状态列表
 				statusGroup: [{
 						id: null,
-						name: '全部'
+						name: this.$tt('timing.all')
 					},
 					{
 						id: '0',
-						name: '启用'
+						name: this.$tt('timing.enable')
 					},
 					{
 						id: '1',
-						name: '未启用'
+						name: this.$tt('timing.notEnabled')
 					}
 				],
 				deviceInfo: {}, // 设备信息
@@ -223,29 +223,18 @@
 			},
 			// 格式化显示CRON描述
 			formatCronDisplay (item) {
+				const dayMap = { '1': this.$tt('timing.sunday'), '2': this.$tt('timing.monday'), '3': this.$tt('timing.tuesday'), '4': this.$tt('timing.wednesday'), '5': this.$tt('timing.thursday'), '6': this.$tt('timing.friday'), '7': this.$tt('timing.saturday') };
 				let result = '';
 				let time = '<span>' + item.cronExpression.substring(5, 7) + ':' + item.cronExpression.substring(2, 4) +
 					'</span>';
 				let week = item.cronExpression.substring(12);
 				if (week == '1,2,3,4,5,6,7') {
-					result = '每天 ' + time;
+					result = this.$tt('timing.everyDay') + ' ' + time;
 				} else {
 					let weekArray = week.split(',');
 					for (let i = 0; i < weekArray.length; i++) {
-						if (weekArray[i] == '1') {
-							result = result + '周一、';
-						} else if (weekArray[i] == '2') {
-							result = result + '周二、';
-						} else if (weekArray[i] == '3') {
-							result = result + '周三、';
-						} else if (weekArray[i] == '4') {
-							result = result + '周四、';
-						} else if (weekArray[i] == '5') {
-							result = result + '周五、';
-						} else if (weekArray[i] == '6') {
-							result = result + '周六、';
-						} else if (weekArray[i] == '7') {
-							result = result + '周日、';
+						if (dayMap[weekArray[i]]) {
+							result = result + dayMap[weekArray[i]] + '、';
 						}
 					}
 					result = result.substring(0, result.length - 1) + " <span style='color:#3fd1ad'>( " + time +
@@ -263,15 +252,15 @@
 			},
 			// 立即执行一次
 			handleRunOne (row) {
-				this.modalContent = '确认要立即执行一次"' + row.jobName + '"定时吗？';
+				this.modalContent = this.$tt('timing.confirmExecute').replace('{0}', row.jobName);
 				this.isModal = true;
 				this.handleType = 2;
 				this.currentTiming = row;
 			},
 			// 定时状态修改
 			handleSwitchStatus (row) {
-				let text = row.status === '0' ? '启用' : '停用';
-				this.modalContent = '确认要"' + text + '""' + row.jobName + '"定时吗？';
+				let text = row.status === '0' ? this.$tt('timing.enableText') : this.$tt('timing.disableText');
+				this.modalContent = this.$tt('timing.confirmStatus').replace('{0}', text).replace('{1}', row.jobName);
 				this.isModal = true;
 				this.handleType = 1;
 				this.currentTiming = row;

@@ -1,5 +1,6 @@
 <template>
 	<view>
+		<page-meta><navigation-bar :title="$tt('navBar.browse')" title-align="center" background-color="#007AFF" /></page-meta>
 		<u-parse :content="html" />
 	</view>
 </template>
@@ -27,7 +28,7 @@
 				ul += '</ul>';
 				this.html = ul;
 			} else {
-				this.html = '<h1>什么参数也没有!</h1>';
+				this.html = '<h1>' + this.$tt('common.noParams') + '</h1>';
 			}
 			
 			this.html += '<div></div>'

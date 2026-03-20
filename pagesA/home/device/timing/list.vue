@@ -10,14 +10,14 @@
 					</view>
 				</u-cell-group>
 			</view>
-			<u-loadmore :status="loadmoreStatus" v-if="total > queryParams.pageSize" loading-text="努力加载中..."
-				loadmoreText="轻轻上拉" nomoreText="实在没有了" marginTop="20" marginBottom="30" />
+			<u-loadmore :status="loadmoreStatus" v-if="total > queryParams.pageSize" :loadingText="$tt('timing.effortLoading')"
+				:loadmoreText="$tt('timing.pullUpLoad')" :nomoreText="$tt('timing.nothing')" marginTop="20" marginBottom="30" />
 		</view>
 		<view class="other">
 			<u-empty mode="data" :show="total === 0" icon="/static/common/empty.png" marginTop="60"
-				text="数据为空"></u-empty>
+				:text="$tt('timing.emptyData')"></u-empty>
 
-			<u-modal :show="isDelete" showCancelButton confirmText="删除" @cancel="() => isDelete = false" title="温馨提示"
+			<u-modal :show="isDelete" showCancelButton :confirmText="$tt('timing.delete')" @cancel="() => isDelete = false" :title="$tt('timing.warmTip')"
 				:content="deleteContent" @confirm="handleConfirmDelete">
 			</u-modal>
 		</view>
@@ -88,7 +88,7 @@
 			handleDelete (item) {
 				this.isDelete = true;
 				this.deleteId = item.jobId;
-				this.deleteContent = `确定删除“${item.jobName}”?`
+				this.deleteContent = this.$tt('scene.deleteConfirmation').replace('{0}', item.jobName);
 			},
 			// 确认删除
 			handleConfirmDelete () {

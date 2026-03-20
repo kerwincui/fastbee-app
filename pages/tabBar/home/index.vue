@@ -1,6 +1,6 @@
 <template>
 	<page-meta>
-		<navigation-bar title="蜂信物联" background-color="#007AFF">
+		<navigation-bar :title="$tt('common.fastbee')" background-color="#007AFF">
 		</navigation-bar>
 	</page-meta>
 	<view class="home-wrap">
@@ -33,7 +33,7 @@
 								<view class="img-wrap">
 									<u--image v-if="device.imgUrl" :src="device.imageUrl" radius="10" mode="aspectFill"
 										width="70" height="70">
-										<view slot="error" style="font-size: 12px;">加载失败</view>
+										<view slot="error" style="font-size: 12px;">{{$tt('home.errorLoading')}}</view>
 										<template v-slot:loading>
 											<u-loading-icon></u-loading-icon>
 										</template>
@@ -72,10 +72,10 @@
 									<view class="shadow-wrap">
 										<u--text lines="1" prefixIcon="/static/state_active.png"
 											iconStyle="margin-right:6rpx;" size="12" v-if="device.isShadow == 1"
-											text="影子">
+											:text="$tt('deviceDetail.shadow')">
 										</u--text>
 										<u--text lines="1" prefixIcon="/static/state.png" iconStyle="margin-right:6rpx;"
-											size="12" v-else text="影子"></u--text>
+											size="12" v-else :text="$tt('deviceDetail.shadow')"></u--text>
 									</view>
 								</view>
 							</view>
@@ -84,9 +84,9 @@
 					</view>
 				</view>
 				<u-empty mode="data" :show="total === 0" icon="/static/common/empty.png" marginTop="60"
-					text="数据为空"></u-empty>
-				<u-loadmore :status="loadStatus" v-if="total > queryParams.pageSize" loading-text="努力加载中..."
-					loadmoreText="轻轻上拉" nomoreText="实在没有了" marginTop="15" marginBottom="15" />
+					:text="$tt('deviceDetail.emptyNull')"></u-empty>
+				<u-loadmore :status="loadStatus" v-if="total > queryParams.pageSize" :loading-text="$tt('variable.041-5')"
+					:loadmoreText="$tt('scene.gentlyPullUp')" :nomoreText="$tt('variable.041-7')" marginTop="15" marginBottom="15" />
 			</view>
 		</view>
 		<view class="other">
@@ -94,17 +94,17 @@
 				<view style="padding:20px 0 10px 0;">
 					<u-grid :border="false" col="3">
 						<u-grid-item>
-							<u-icon name="/static/ap.png" size="25" color="#fff" label="配网添加" labelPos="bottom"
+							<u-icon name="/static/ap.png" size="25" color="#fff" :label="$tt('home.netWork')" labelPos="bottom"
 								labelSize="15" space="10px" @click="gotoAddDevice()"
 								customStyle="background-color:#f56c6c;border-radius:3px;padding:10px;"></u-icon>
 						</u-grid-item>
 						<u-grid-item>
-							<u-icon name="/static/scan.png" size="25" label="扫码添加" labelPos="bottom" labelSize="15"
+							<u-icon name="/static/scan.png" size="25" :label="$tt('home.qrCode')" labelPos="bottom" labelSize="15"
 								space="10px" @click="openScan"
 								customStyle="background-color:#3c9cff;border-radius:3px;padding:10px;"></u-icon>
 						</u-grid-item>
 						<u-grid-item>
-							<u-icon name="/static/relate.png" size="25" label="关联添加" labelPos="bottom" labelSize="15"
+							<u-icon name="/static/relate.png" size="25" :label="$tt('home.association')" labelPos="bottom" labelSize="15"
 								space="10px" @click="gotoRelateDevice()"
 								customStyle="background-color:#f9ae3d;border-radius:3px;padding:10px;"></u-icon>
 						</u-grid-item>
@@ -112,15 +112,15 @@
 					<view>
 						<u-row>
 							<u-col :span="4">
-								<u--text type="info" text="适用于WIFI类型的设备" size="12" customStyle="padding:10px 15px;">
+								<u--text type="info" :text="$tt('home.wifiTip')" size="12" customStyle="padding:10px 15px;">
 								</u--text>
 							</u-col>
 							<u-col :span="4">
-								<u--text type="info" text="适用于蜂窝网络/以太网类设备" size="12" customStyle="padding:10px 15px;">
+								<u--text type="info" :text="$tt('home.qrCodeTip')" size="12" customStyle="padding:10px 15px;">
 								</u--text>
 							</u-col>
 							<u-col :span="4">
-								<u--text type="info" text="适用于蜂窝网络/以太网类设备,并支持批量操作" size="12"
+								<u--text type="info" :text="$tt('home.associationTip')" size="12"
 									customStyle="padding:10px 15px;"></u--text>
 							</u-col>
 						</u-row>
@@ -236,7 +236,7 @@
 				}).then(res => {
 					if (res.code === 200) {
 						this.groupList = [{
-							name: '全部',
+							name: this.$tt('home.all'),
 							id: 0
 						}];
 						if (res.rows.length !== 0) {
@@ -308,16 +308,16 @@
 				let txt = '';
 				switch (status) {
 					case 1:
-						txt = '未激活';
+						txt = this.$tt('home.notActive');
 						break;
 					case 2:
-						txt = '禁用';
+						txt = this.$tt('home.disabled');
 						break;
 					case 3:
-						txt = '在线';
+						txt = this.$tt('home.onLine');
 						break;
 					case 4:
-						txt = '离线';
+						txt = this.$tt('home.offline');
 						break;
 				}
 				return txt;
@@ -381,14 +381,14 @@
 					if (res.code == 200) {
 						uni.showToast({
 							icon: 'success',
-							title: '保存成功'
+							title: this.$tt('common.saveSuccessful')
 						});
 						this.isShow = false;
 					} else {
 						this.modal = {
 							show: true,
 							showConfirmButton: false,
-							content: '发生错误：' + res.msg
+							content: this.$tt('common.error') + res.msg
 						};
 					}
 				});
@@ -406,7 +406,7 @@
 				// #ifndef MP-WEIXIN || APP-PLUS
 				uni.showToast({
 					icon: 'none',
-					title: '扫码只支持App和小程序'
+					title: this.$tt('user.scanning')
 				});
 				return;
 				// #endif
@@ -438,19 +438,18 @@
 								this.modal = {
 									show: true,
 									showConfirmButton: true,
-									content: '【设备编号:' + this.scanJson.deviceNumber + ', 产品名称:' + this
-										.scanJson.productName + '】确定添加吗？'
+									content: this.$tt('home.scanConfirmTitle').replace('{0}', this.scanJson.deviceNumber).replace('{1}', this.scanJson.productName)
 								};
 								return;
 							}
 							uni.showToast({
 								icon: 'none',
-								title: '解析二维码后，找不到对应处理类型'
+								title: this.$tt('user.parseQrCode')
 							});
 						} catch (error) {
 							uni.showToast({
 								icon: 'none',
-								title: '解析二维码错误，格式不正确'
+								title: this.$tt('user.errorParseQRcode')
 							});
 						}
 					}

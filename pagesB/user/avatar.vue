@@ -1,8 +1,8 @@
 <template>
 	<page-meta>
-		<navigation-bar title="裁剪" title-align="center" background-color="#007AFF" />
+		<navigation-bar :title="$tt('avatar.cropping')" title-align="center" background-color="#007AFF" />
 	</page-meta>
-	<cropping :source="{ album: '相册' }" :imageUrl="avatarUrl" @cancel="handleCancel" @success="handleSuccess" />
+	<cropping :source="{ album: $tt('avatar.album') }" :imageUrl="avatarUrl" @cancel="handleCancel" @success="handleSuccess" />
 </template>
 
 <script>

@@ -1,30 +1,30 @@
 <template>
-	<page-meta><navigation-bar title="关联设备" title-align="center" background-color="#007AFF" /></page-meta>
+	<page-meta><navigation-bar :title="$tt('navBar.associatedDevices')" title-align="center" background-color="#007AFF" /></page-meta>
 	<view class="container">
 		<u--form labelWidth="70" labelAlign="left">
 			<view class="card" v-for="(item, index) in form.deviceNumberAndProductIds" :key="index">
 				<view style="display:flex;justify-content: flex-start;">
-					<u-button type="error" text="删除" icon="minus-circle" size="small" customStyle="width:70px;margin:0;" v-if="index != 0" @click="removeDeviceNumber(index)"></u-button>
-					<u-button type="primary" text="添加" icon="plus-circle" size="small" customStyle="width:70px;margin:0;" v-if="index == 0" @click="addDeviceNumber"></u-button>
+					<u-button type="error" :text="$tt('common.delete')" icon="minus-circle" size="small" customStyle="width:70px;margin:0;" v-if="index != 0" @click="removeDeviceNumber(index)"></u-button>
+					<u-button type="primary" :text="$tt('common.add')" icon="plus-circle" size="small" customStyle="width:70px;margin:0;" v-if="index == 0" @click="addDeviceNumber"></u-button>
 					<u-button
 						type="success"
-						text="扫码识别"
+						:text="$tt('linkDevice.scan')"
 						icon="scan"
 						size="small"
 						customStyle="margin-left:20px;width:90px;"
 						@click="openScan(form.deviceNumberAndProductIds[index])"
 					></u-button>
 				</view>
-				<u-form-item label="设备编号"><u-input v-model="form.deviceNumberAndProductIds[index].deviceNumber" placeholder="请输入设备编号"></u-input></u-form-item>
-				<u-form-item label="产品编号"><u-input v-model="form.deviceNumberAndProductIds[index].productId" placeholder="请输入产品编号"></u-input></u-form-item>
-				<u-form-item label="产品名称"><u-input v-model="form.deviceNumberAndProductIds[index].productName" disabled placeholder="产品名称可不填"></u-input></u-form-item>
+				<u-form-item :label="$tt('deviceRelate.deviceNum')"><u-input v-model="form.deviceNumberAndProductIds[index].deviceNumber" :placeholder="$tt('deviceRelate.inputDeviceNum')"></u-input></u-form-item>
+				<u-form-item :label="$tt('deviceRelate.productId')"><u-input v-model="form.deviceNumberAndProductIds[index].productId" :placeholder="$tt('deviceRelate.inputProductId')"></u-input></u-form-item>
+				<u-form-item :label="$tt('deviceRelate.productName')"><u-input v-model="form.deviceNumberAndProductIds[index].productName" disabled :placeholder="$tt('deviceRelate.productNameOptional')"></u-input></u-form-item>
 			</view>
 		</u--form>
 
 		<view class="card">
 			<view style="display:flex;">
-				<u-button type="warning" @click="goBack" customStyle="margin:10px;">返回</u-button>
-				<u-button type="primary" @click="submitForm" customStyle="margin:10px;">保存</u-button>
+				<u-button type="warning" @click="goBack" customStyle="margin:10px;" :text="$tt('common.back')"></u-button>
+				<u-button type="primary" @click="submitForm" customStyle="margin:10px;" :text="$tt('common.save')"></u-button>
 			</view>
 		</view>
 
@@ -105,29 +105,29 @@ export default {
 		// 全部保存
 		submitForm() {
 			if (this.form.userId == null || this.form.userId == 0) {
-				uni.showToast({ icon: 'none', title: '用户名不能未空' });
+				uni.showToast({ icon: 'none', title: this.$tt('deviceRelate.userNameRequired') });
 				return;
 			}
 			for (let i = 0; i < this.form.deviceNumberAndProductIds.length; i++) {
 				if (this.form.deviceNumberAndProductIds[i].deviceNumber == '') {
-					uni.showToast({ icon: 'none', title: '设备编号不能为空' });
+					uni.showToast({ icon: 'none', title: this.$tt('deviceRelate.deviceNumRequired') });
 					return;
 				}
 				if (this.form.deviceNumberAndProductIds[i].productId == null || this.form.deviceNumberAndProductIds[i].productId == 0) {
-					uni.showToast({ icon: 'none', title: '产品ID不能为空' });
+					uni.showToast({ icon: 'none', title: this.$tt('deviceRelate.productIdRequired') });
 					return;
 				}
 			}
 			deviceRelateUser(this.form).then(res => {
 				if (res.code == 200) {
-					uni.showToast({ icon: 'success', title: '保存成功' });
+					uni.showToast({ icon: 'success', title: this.$tt('common.saveSuccessful') });
 					setTimeout(() => {
 						this.goBack();
 					}, 1000);
 				} else {
 					this.modal = {
 						show: true,
-						content: '发生错误：' + res.msg
+						content: this.$tt('deviceRelate.errorOccurred') + res.msg
 					};
 				}
 			});
@@ -137,7 +137,7 @@ export default {
 			// #ifndef MP-WEIXIN || APP-PLUS
 			uni.showToast({
 				icon: 'none',
-				title: '扫码只支持App和小程序'
+				title: this.$tt('deviceRelate.scanNotSupported')
 			});
 			return;
 			// #endif
@@ -161,9 +161,9 @@ export default {
 							item.productName = json.productName;
 							return;
 						}
-						uni.showToast({ icon: 'none', title: '解析二维码，格式不正确' });
+						uni.showToast({ icon: 'none', title: this.$tt('deviceRelate.qrCodeFormatError') });
 					} catch (error) {
-						uni.showToast({ icon: 'none', title: '解析二维码，格式不正确' });
+						uni.showToast({ icon: 'none', title: this.$tt('deviceRelate.qrCodeFormatError') });
 					}
 				}
 			});

@@ -1,16 +1,16 @@
 <template>
-	<page-meta><navigation-bar title="添加设备" title-align="center" background-color="#007AFF" /></page-meta>
+	<page-meta><navigation-bar :title="$tt('navBar.addDevice')" title-align="center" background-color="#007AFF" /></page-meta>
 	<view class="container">
 		<view class="card">
 			<u--form labelPosition="left" :model="form" :rules="rules" ref="form" labelWidth="80" labelAlign="center">
 				<view style="padding:10px 0;;border-bottom:1px solid #EFEFEF;display:flex;">
-					<u--text prefixIcon="grid-fill" iconStyle="font-size: 16px;color:#606266" text="第一步: 填写WIFI信息" bold
+					<u--text prefixIcon="grid-fill" iconStyle="font-size: 16px;color:#606266" :text="$tt('deviceAdd.step1')" bold
 						color="#606266"></u--text>
 				</view>
-				<u-form-item label="WIFI名称" prop="SSID"><u-input v-model="form.SSID"
-						placeholder="请输入WIFI名称"></u-input></u-form-item>
-				<u-form-item label="WIFI密码" prop="password">
-					<u-input v-model="form.password" placeholder="请输入WIFI密码" :type="passwordShow ? 'text' : 'password'">
+				<u-form-item :label="$tt('deviceAdd.wifi')" prop="SSID"><u-input v-model="form.SSID"
+						:placeholder="$tt('deviceAdd.inputWifiName')"></u-input></u-form-item>
+				<u-form-item :label="$tt('deviceAdd.passsword')" prop="password">
+					<u-input v-model="form.password" :placeholder="$tt('deviceAdd.inputWifiPassword')" :type="passwordShow ? 'text' : 'password'">
 						<template slot="suffix">
 							<view @click="passwordShow = !passwordShow"><u-icon name="eye-off" size="24"
 									v-if="!passwordShow" color="#666"></u-icon></view>
@@ -21,16 +21,16 @@
 				</u-form-item>
 				<u-form-item label=" ">
 					<u-checkbox-group v-model="checkboxConfigs">
-						<u-checkbox :customStyle="{ marginRight: '15px' }" label="记住密码" name="remeber"></u-checkbox>
-						<u-checkbox :customStyle="{}" label="高级" name="advance"></u-checkbox>
+						<u-checkbox :customStyle="{ marginRight: '15px' }" :label="$tt('deviceAdd.remember')" name="remeber"></u-checkbox>
+						<u-checkbox :customStyle="{}" :label="$tt('deviceAdd.senior')" name="advance"></u-checkbox>
 					</u-checkbox-group>
 				</u-form-item>
 			</u--form>
 			<view v-if="checkboxConfigs.indexOf('advance') != -1">
 				<u--form labelPosition="left" :model="form" :rules="rules" ref="form2" labelWidth="80"
 					labelAlign="center" :labelStyle="{ color: '#3fd1ad', fontSize: '14px' }">
-					<u-form-item label="用户编号" prop="userId">
-						<u-input v-model="form.userId" placeholder="请输入用户编号" :disabled="userIdDisabled">
+					<u-form-item :label="$tt('deviceAdd.userId')" prop="userId">
+						<u-input v-model="form.userId" :placeholder="$tt('deviceAdd.inputUserId')" :disabled="userIdDisabled">
 							<template slot="suffix">
 								<view @click="userIdDisabled = !userIdDisabled"><u-icon name="lock-fill" size="24"
 										v-if="userIdDisabled" color="#666"></u-icon></view>
@@ -39,17 +39,17 @@
 							</template>
 						</u-input>
 					</u-form-item>
-					<u-form-item label="设备编号" prop="deviceNum">
-						<u-input v-model="form.deviceNum" placeholder="请输入设备编号">
+					<u-form-item :label="$tt('deviceAdd.deviceNum')" prop="deviceNum">
+						<u-input v-model="form.deviceNum" :placeholder="$tt('deviceAdd.inputDeviceNum')">
 							<template slot="suffix">
 								<u-icon name="scan" color="#666" size="24" @click="openScan"></u-icon>
 							</template>
 						</u-input>
 					</u-form-item>
-					<u-form-item label="授 权 码" prop="authCode"><u-input v-model="form.authCode"
-							placeholder="请输入授权码"></u-input></u-form-item>
-					<u-form-item label="补充信息" prop="extra">
-						<u-textarea v-model="form.extra" height="40" fontSize="14" placeholder="请输入补充信息"
+					<u-form-item :label="$tt('deviceAdd.authorization')" prop="authCode"><u-input v-model="form.authCode"
+							:placeholder="$tt('deviceAdd.inputAuthCode')"></u-input></u-form-item>
+					<u-form-item :label="$tt('deviceAdd.extraInfo')" prop="extra">
+						<u-textarea v-model="form.extra" height="40" fontSize="14" :placeholder="$tt('deviceAdd.inputExtraInfo')"
 							confirmType="done"></u-textarea>
 					</u-form-item>
 				</u--form>
@@ -58,27 +58,27 @@
 
 		<view class="card">
 			<view style="padding:10px 0;">
-				<u--text prefixIcon="grid-fill" iconStyle="font-size: 16px;color:#606266" text="第二步: 设备进入配网模式" bold
+				<u--text prefixIcon="grid-fill" iconStyle="font-size: 16px;color:#606266" :text="$tt('deviceAdd.step2')" bold
 					color="#606266"></u--text>
 			</view>
 		</view>
 
 		<view class="card">
 			<view style="padding:0;border-bottom:1px solid #EFEFEF;display:flex;">
-				<u--text prefixIcon="grid-fill" iconStyle="font-size: 16px;color:#606266" text="第三步: 配网" bold
+				<u--text prefixIcon="grid-fill" iconStyle="font-size: 16px;color:#606266" :text="$tt('deviceAdd.step3')" bold
 					color="#606266"></u--text>
 				<view>
-					<u-tabs :list="[{ name: '单设备' }, { name: '多设备' }]" :current="tabIndex" :scrollable="false"
+					<u-tabs :list="[{ name: $tt('deviceAdd.singleDevice') }, { name: $tt('deviceAdd.multiDevice') }]" :current="tabIndex" :scrollable="false"
 						lineWidth="50" lineHeight="2" :duration="100" @click="tabClick"></u-tabs>
 				</view>
 			</view>
 			<view v-if="tabIndex == 0">
 				<view style="margin:30px 0 0 0;display:flex;">
 					<u-steps :current="step" direction="column">
-						<u-steps-item title="设备进入配网模式" desc="设备会启动WIFI热点"></u-steps-item>
-						<u-steps-item title="手动连接设备热点" desc="手机连接设备WIFI热点"></u-steps-item>
-						<u-steps-item title="检测设备" desc="系统自动检测"></u-steps-item>
-						<u-steps-item title="配网结束" desc="手机可重新连接WIFI"></u-steps-item>
+						<u-steps-item :title="$tt('deviceAdd.stepItem1Title')" :desc="$tt('deviceAdd.stepItem1Desc')"></u-steps-item>
+						<u-steps-item :title="$tt('deviceAdd.stepItem2Title')" :desc="$tt('deviceAdd.stepItem2Desc')"></u-steps-item>
+						<u-steps-item :title="$tt('deviceAdd.stepItem3Title')" :desc="$tt('deviceAdd.stepItem3Desc')"></u-steps-item>
+						<u-steps-item :title="$tt('deviceAdd.stepItem4Title')" :desc="$tt('deviceAdd.stepItem4Desc')"></u-steps-item>
 					</u-steps>
 					<view style="margin:0 auto;">
 						<circleProgress :percent="progress" borderWidth="12" width="260">
@@ -94,24 +94,24 @@
 						</view>
 					</view>
 				</view>
-				<view style="padding:30px 10px;" v-if="step < 3"><u-button text="开始配网" type="primary"
+				<view style="padding:30px 10px;" v-if="step < 3"><u-button :text="$tt('deviceAdd.startConfig')" type="primary"
 						@click="beginConfig" :disabled="step < 2"></u-button></view>
-				<view style="padding:30px 10px;" v-if="step == 4"><u-button text="重新配网" type="warning"
+				<view style="padding:30px 10px;" v-if="step == 4"><u-button :text="$tt('deviceAdd.restartConfig')" type="warning"
 						@click="restartConfig"></u-button></view>
-				<view style="padding:30px 10px;" v-if="step == 3"><u-button text="手机重连Wifi后, 返回查看" type="primary"
+				<view style="padding:30px 10px;" v-if="step == 3"><u-button :text="$tt('deviceAdd.reconnectWifi')" type="primary"
 						@click="goBack"></u-button></view>
 			</view>
 			<view v-if="tabIndex == 1">
-				<view style="margin:20px 0 0 10px;"><u--text type="warning" text="提示：多设备配网目前只支持微信小程序, 需要启用手机Wifi开关"
+				<view style="margin:20px 0 0 10px;"><u--text type="warning" :text="$tt('deviceAdd.multiDeviceTip')"
 						size="12"></u--text></view>
-				<uni-table ref="table" :loading="loading" emptyText="暂无更多数据" style="margin-top:10px;">
+				<uni-table ref="table" :loading="loading" :emptyText="$tt('common.noMoreData')" style="margin-top:10px;">
 					<uni-tr>
 						<uni-th>
 							<view style="display:flex;width:100%;">
 								<view style="flex:1;"><u--text size="15" color="#606266" lines="1"
-										text="请选择设备热点"></u--text></view>
+										:text="$tt('deviceAdd.selectDeviceHotspot')"></u--text></view>
 								<view style="width:40px;">
-									<u-button text="刷新" :disabled="!isWeChat || updateDisable" size="mini"
+									<u-button :text="$tt('common.refresh')" :disabled="!isWeChat || updateDisable" size="mini"
 										type="primary" @click="updateWfifiListInWeChat"></u-button>
 								</view>
 							</view>
@@ -155,13 +155,13 @@
 						</uni-td>
 					</uni-tr>
 				</uni-table>
-				<view style="padding:20px 10px;" v-if="mstep == 0"><u-button text="开始配网" type="primary"
+				<view style="padding:20px 10px;" v-if="mstep == 0"><u-button :text="$tt('deviceAdd.startConfig')" type="primary"
 						@click="beginConfigInWeChart" :disabled="!isWeChat"></u-button></view>
-				<view style="padding:20px 10px;" v-if="mstep == 1"><u-button text="配网中..." type="primary"
+				<view style="padding:20px 10px;" v-if="mstep == 1"><u-button :text="$tt('deviceAdd.configuring')" type="primary"
 						:loading="true"></u-button></view>
-				<view style="padding:20px 10px;" v-if="mstep == 2"><u-button text="正在连接网络..." type="primary"
+				<view style="padding:20px 10px;" v-if="mstep == 2"><u-button :text="$tt('deviceAdd.connecting')" type="primary"
 						:loading="true"></u-button></view>
-				<view style="padding:20px 10px;" v-if="mstep == 3"><u-button text="返回查看" type="primary"
+				<view style="padding:20px 10px;" v-if="mstep == 3"><u-button :text="$tt('deviceAdd.goBackCheck')" type="primary"
 						@click="goBack"></u-button></view>
 			</view>
 		</view>
@@ -199,7 +199,7 @@
 					// 进度定时器
 					timer: {},
 					// 显示文本
-					text: '未检测到设备',
+					text: this.$tt('deviceAdd.deviceNotDetected'),
 					// 文字类型
 					type: 'warning'
 				},
@@ -244,17 +244,17 @@
 				rules: {
 					SSID: [{
 						required: true,
-						message: 'WIFI名称不能为空',
+						message: this.$tt('deviceAdd.wifiNameRequired'),
 						trigger: ['blur', 'change']
 					}],
 					password: [{
 						required: true,
-						message: 'WIFI密码不能为空',
+						message: this.$tt('deviceAdd.wifiPasswordRequired'),
 						trigger: ['blur', 'change']
 					}],
 					userId: [{
 						required: true,
-						message: '用户编号不能为空',
+						message: this.$tt('deviceAdd.userIdRequired'),
 						trigger: ['blur', 'change']
 					}]
 				}
@@ -338,7 +338,7 @@
 				// #ifndef MP-WEIXIN || APP-PLUS
 				uni.showToast({
 					icon: 'none',
-					title: '扫码只支持App和小程序'
+					title: this.$tt('user.scanning')
 				});
 				return;
 				// #endif
@@ -360,9 +360,9 @@
 								this.form.deviceNum = json.deviceNumber;
 								return;
 							}
-							uni.showToast({ icon: 'none', title: '解析二维码，格式不正确' });
+							uni.showToast({ icon: 'none', title: this.$tt('user.errorParseQRcode') });
 						} catch (error) {
-							uni.showToast({ icon: 'none', title: '解析二维码，格式不正确' });
+							uni.showToast({ icon: 'none', title: this.$tt('user.errorParseQRcode') });
 						}
 					}
 				});
@@ -437,7 +437,7 @@
 								this.step = 2;
 								this.progress == 0;
 								this.count = {
-									text: '已检测到设备',
+									text: this.$tt('deviceAdd.deviceDetected'),
 									type: 'success',
 									process: 0
 								};
@@ -464,7 +464,7 @@
 					// 进度定时器
 					timer: {},
 					// 显示文本
-					text: '未检测到设备',
+					text: this.$tt('deviceAdd.deviceNotDetected'),
 					// 文字类型
 					type: 'warning'
 				};
@@ -474,7 +474,7 @@
 			async beginConfig () {
 				// 验证用户编号和WIFI信息
 				if (!this.$refs.form.validate()) {
-					uni.$u.toast('用户编号和WIFI账号密码不能为空');
+					uni.$u.toast(this.$tt('deviceAdd.userIdAndWifiRequired'));
 					return;
 				}
 				//保存WIFI信息
@@ -484,7 +484,7 @@
 				// 设置进度
 				this.progress = 0;
 				this.showConfigProgress();
-				this.count.text = '发送配置信息...';
+				this.count.text = this.$tt('deviceAdd.sendingConfig');
 				this.count.type = 'info';
 				// 配网
 				try {
@@ -494,20 +494,20 @@
 						// 清除计数器
 						clearInterval(this.count.timer);
 						this.progress = 100;
-						this.count.text = '配网成功，如果设备没有正常连接，请检查WIFI信息是否正确以及网络状况';
+						this.count.text = this.$tt('deviceAdd.configSuccessTip');
 						this.count.type = 'success';
 						this.step = 3;
 					} else {
 						// 清除计数器
 						clearInterval(this.count.timer);
-						this.count.text = '配网失败，请确认设备进入配网模式，并连接了该热点';
+						this.count.text = this.$tt('deviceAdd.configFailTip');
 						this.count.type = 'error';
 						this.step = 4;
 					}
 				} catch (e) {
 					// 清除计数器
 					clearInterval(this.count.timer);
-					this.count.text = '配网失败，请确认设备进入配网模式，并连接了该热点';
+					this.count.text = this.$tt('deviceAdd.configFailTip');
 					this.count.type = 'error';
 					this.step = 4;
 				}
@@ -542,12 +542,12 @@
 			async beginConfigInWeChart () {
 				// 验证用户编号和WIFI信息
 				if (!this.$refs.form.validate()) {
-					uni.$u.toast('用户编号和WIFI账号密码不能为空');
+					uni.$u.toast(this.$tt('deviceAdd.userIdAndWifiRequired'));
 					return;
 				}
 				// 判断是否选择了设备热点
 				if (this.selectedWifiList.length == 0) {
-					uni.$u.toast('请选择设备热点');
+					uni.$u.toast(this.$tt('deviceAdd.selectDeviceHotspot'));
 					return;
 				}
 				//保存WIFI信息
@@ -561,7 +561,7 @@
 					console.log('wifi在列表中的索引：', index);
 					// 配网进度显示
 					that.wifiList[index].type = 'primary';
-					that.wifiList[index].text = '配网中...';
+					that.wifiList[index].text = this.$tt('deviceAdd.configuring');
 					let processTimer = setInterval(() => {
 						if (that.wifiList[index].process == 90) {
 							clearInterval(processTimer);
@@ -582,7 +582,7 @@
 								clearInterval(processTimer);
 								that.wifiList[index].process = 100;
 								that.wifiList[index].type = 'success';
-								that.wifiList[index].text = '配网成功';
+								that.wifiList[index].text = this.$tt('deviceAdd.configSuccess');
 							} else {
 								// 配网失败
 								that.failConfigInWeChat(that.wifiList[index], processTimer);
@@ -601,14 +601,14 @@
 					await that.stopWifiInWeChat();
 				} catch (e) {
 					console.log('停止Wifi异常', e);
-					uni.showToast({ icon: 'none', title: '配网后，请连接上网用的Wifi' });
+					uni.showToast({ icon: 'none', title: this.$tt('deviceAdd.connectWifiTip') });
 				}
 				try {
 					console.log('启动Wifi...');
 					await that.startWifiInWeChat();
 				} catch (e) {
 					console.log('启动Wifi异常', e);
-					uni.showToast({ icon: 'none', title: '配网后，请连接上网用的Wifi' });
+					uni.showToast({ icon: 'none', title: this.$tt('deviceAdd.connectWifiTip') });
 				}
 				that.mstep = 3;
 			},
@@ -616,7 +616,7 @@
 			failConfigInWeChat (wifi, processTimer) {
 				clearInterval(processTimer);
 				wifi.type = 'error';
-				wifi.text = '配网失败';
+				wifi.text = this.$tt('deviceAdd.configFail');
 			},
 			// 微信小程序连接wifi
 			connectWifiInWeChat (ssid, password) {
@@ -671,7 +671,7 @@
 					},
 					fail: res => {
 						console.log(res);
-						uni.showToast({ icon: 'none', title: '请确保手机Wifi已打开，然后重新进入页面' });
+						uni.showToast({ icon: 'none', title: this.$tt('deviceAdd.wifiNotEnabledTip') });
 					}
 				});
 			},
@@ -693,7 +693,7 @@
 									item.process = 0;
 									item.checked = false;
 									item.type = 'primary';
-									item.text = '准备配网';
+									item.text = that.$tt('deviceAdd.prepareConfig');
 									item.signalStrength = platform === 'ios' ? Math.round(item
 											.signalStrength * 100) : item
 										.signalStrength //ios signalStrength 值是0-1, android 值是1-100
@@ -709,7 +709,7 @@
 					},
 					fail: res => {
 						console.log(res);
-						uni.showToast({ icon: 'none', title: '请确保手机Wifi已打开，然后重新进入页面' });
+						uni.showToast({ icon: 'none', title: this.$tt('deviceAdd.wifiNotEnabledTip') });
 					}
 				});
 			},
@@ -743,7 +743,7 @@
 							fail: res => {
 								that.loading = false;
 								console.log('启动Wifi模块失败' + res);
-								uni.showToast({ icon: 'none', title: '启动Wifi模块失败，请重新打开小程序' });
+								uni.showToast({ icon: 'none', title: this.$tt('deviceAdd.wifiModuleFailTip') });
 							}
 						});
 					},
@@ -751,7 +751,7 @@
 						console.log(error, 'xxx');
 						that.loading = false;
 						uni.showToast({
-							title: '初始化Wifi模块失败,请重新打开小程序',
+							title: this.$tt('deviceAdd.initWifiModuleFailTip'),
 							icon: 'none'
 						});
 					}

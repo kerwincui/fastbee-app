@@ -20,100 +20,100 @@
 					labelAlign="center">
 					<view class="card">
 						<view class="card-title-wrap">
-							<u--text prefixIcon="grid-fill" iconStyle="font-size: 16px;color:#606266" text="基本信息" bold
+							<u--text prefixIcon="grid-fill" iconStyle="font-size: 16px;color:#606266" :text="$tt('common.basicInfo')" bold
 								color="#606266"></u--text>
 						</view>
-						<u-form-item label="设备名称" prop="deviceName">
+						<u-form-item :label="$tt('common.deviceName')" prop="deviceName">
 							<u--input v-model="deviceForm.deviceName"></u--input>
 						</u-form-item>
-						<u-form-item label="定位方式" prop="locationWay" v-if="deviceForm.deviceType !== 3">
+						<u-form-item :label="$tt('common.locationWay')" prop="locationWay" v-if="deviceForm.deviceType !== 3">
 							<uni-data-select v-model="deviceForm.locationWay" :localdata="locationList" :clear="false">
 							</uni-data-select>
 						</u-form-item>
-						<u-form-item label="设备经度" v-if="deviceForm.locationWay === 3">
-							<u--input v-model="deviceForm.longitude" type="digit" placeholder="请输入设备经度"></u--input>
+						<u-form-item :label="$tt('common.deviceLng')" v-if="deviceForm.locationWay === 3">
+							<u--input v-model="deviceForm.longitude" type="digit" :placeholder="$tt('common.enterDeviceLng')"></u--input>
 						</u-form-item>
-						<u-form-item label="设备纬度" v-if="deviceForm.locationWay === 3">
-							<u--input v-model="deviceForm.latitude" type="digit" placeholder="请输入设备纬度"></u--input>
+						<u-form-item :label="$tt('common.deviceLat')" v-if="deviceForm.locationWay === 3">
+							<u--input v-model="deviceForm.latitude" type="digit" :placeholder="$tt('common.enterDeviceLat')"></u--input>
 						</u-form-item>
-						<u-form-item label="所在地址" v-if="deviceForm.locationWay === 3">
+						<u-form-item :label="$tt('common.networkAddress')" v-if="deviceForm.locationWay === 3">
 							<u--input v-model="deviceForm.networkAddress"></u--input>
 						</u-form-item>
-						<u-form-item label="设备影子">
+						<u-form-item :label="$tt('common.deviceShadow')">
 							<u-switch v-model="deviceForm.isShadow" activeColor="#3c9cff" :inactiveValue="0"
 								:activeValue="1" size="20"></u-switch>
 						</u-form-item>
-						<u-form-item label="禁用设备">
+						<u-form-item :label="$tt('common.disableDevice')">
 							<u-switch v-model="deviceDisable" activeColor="#f56c6c" :inactiveValue="0" :activeValue="1"
 								size="20"></u-switch>
 						</u-form-item>
-						<u-form-item label="备注信息">
-							<u-textarea v-model="deviceForm.remark" height="40" fontSize="14" placeholder="请输入内容"
+						<u-form-item :label="$tt('common.remarkInfo')">
+							<u-textarea v-model="deviceForm.remark" height="40" fontSize="14" :placeholder="$tt('common.enterContent')"
 								confirmType="done"></u-textarea>
 						</u-form-item>
 						<view style="margin-top:10px;display:flex;">
 
 							<u-button type="primary" @tap="submitForm" ref="subbutton" size="small" :disabled="disabled"
-								customStyle="margin:10px;">保存</u-button>
+								customStyle="margin:10px;">{{$tt('common.save')}}</u-button>
 						</view>
 					</view>
 
 					<view class="card">
 						<view style="margin:10px;">
 							<u--image :src="imageUrl" radius="10" mode="aspectFill" width="100%" height="200">
-								<view slot="error" style="font-size: 18rpx;">加载失败</view>
+								<view slot="error" style="font-size: 18rpx;">{{$tt('common.loadFailed')}}</view>
 								<template v-slot:loading>
 									<u-loading-icon></u-loading-icon>
 								</template>
 							</u--image>
 						</view>
 
-						<u-form-item label="设备状态">
-							<u-button text="未激活" type="warning" size="mini" plain v-if="deviceForm.status == 1"
+						<u-form-item :label="$tt('common.deviceStatus')">
+							<u-button :text="$tt('common.inactive')" type="warning" size="mini" plain v-if="deviceForm.status == 1"
 								customStyle="width:50px;margin:0;"></u-button>
-							<u-button text="禁用" type="error" size="mini" plain v-if="deviceForm.status == 2"
+							<u-button :text="$tt('common.disabled')" type="error" size="mini" plain v-if="deviceForm.status == 2"
 								customStyle="width:50px;margin:0;"></u-button>
-							<u-button text="在线" type="success" size="mini" plain v-if="deviceForm.status == 3"
+							<u-button :text="$tt('common.online')" type="success" size="mini" plain v-if="deviceForm.status == 3"
 								customStyle="width:50px;margin:0;"></u-button>
-							<u-button text="离线" type="info" size="mini" plain v-if="deviceForm.status == 4"
+							<u-button :text="$tt('common.offline')" type="info" size="mini" plain v-if="deviceForm.status == 4"
 								customStyle="width:50px;margin:0;"></u-button>
 						</u-form-item>
 
-						<u-form-item label="设备编号">
+						<u-form-item :label="$tt('common.deviceNo')">
 							<u--text :text="deviceForm.serialNumber"></u--text>
 						</u-form-item>
-						<u-form-item label="所属产品">
+						<u-form-item :label="$tt('common.product')">
 							<u--text :text="deviceForm.productName"></u--text>
 						</u-form-item>
-						<u-form-item label="固件版本">
+						<u-form-item :label="$tt('common.firmwareVersion')">
 							<u--text :text="formatVersion(deviceForm.firmwareVersion)"></u--text>
 						</u-form-item>
-						<u-form-item label="定位方式" v-if="deviceForm.deviceType === 3">
+						<u-form-item :label="$tt('common.locationWay')" v-if="deviceForm.deviceType === 3">
 							<u--text :text="deviceForm.locationWayInfo.name"></u--text>
 						</u-form-item>
-						<u-form-item label="设备经度" v-if="deviceForm.longitude && deviceForm.locationWay !== 3">
+						<u-form-item :label="$tt('common.deviceLng')" v-if="deviceForm.longitude && deviceForm.locationWay !== 3">
 							<u--text :text="deviceForm.longitude"></u--text>
 						</u-form-item>
-						<u-form-item label="设备纬度" v-if="deviceForm.latitude && deviceForm.locationWay !== 3">
+						<u-form-item :label="$tt('common.deviceLat')" v-if="deviceForm.latitude && deviceForm.locationWay !== 3">
 							<u--text :text="deviceForm.latitude"></u--text>
 						</u-form-item>
-						<u-form-item label="设备信号">
-							<u--text text="极好" type="success" v-if="deviceForm.rssi >= '-55'"></u--text>
-							<u--text text="优" type="success"
+						<u-form-item :label="$tt('common.deviceSignal')">
+							<u--text :text="$tt('common.signalExcellent')" type="success" v-if="deviceForm.rssi >= '-55'"></u--text>
+							<u--text :text="$tt('common.signalGood')" type="success"
 								v-else-if="deviceForm.rssi >= '-70' && deviceForm.rssi < '-55'"></u--text>
-							<u--text text="良" type="success"
+							<u--text :text="$tt('common.signalFair')" type="success"
 								v-else-if="deviceForm.rssi >= '-85' && deviceForm.rssi < '-70'"></u--text>
-							<u--text text="中" type="warning"
+							<u--text :text="$tt('common.signalMedium')" type="warning"
 								v-else-if="deviceForm.rssi >= '-100' && deviceForm.rssi < '-85'"></u--text>
-							<u--text text="差" type="error" v-else></u--text>
+							<u--text :text="$tt('common.signalPoor')" type="error" v-else></u--text>
 						</u-form-item>
-						<u-form-item label="所在地址" v-if="deviceForm.networkAddress && deviceForm.locationWay !== 3">
+						<u-form-item :label="$tt('common.networkAddress')" v-if="deviceForm.networkAddress && deviceForm.locationWay !== 3">
 							<u--text :text="deviceForm.networkAddress"></u--text>
 						</u-form-item>
-						<u-form-item label="入网地址">
+						<u-form-item :label="$tt('common.networkIp')">
 							<u--text :text="deviceForm.networkIp"></u--text>
 						</u-form-item>
-						<u-form-item label="激活时间">
+						<u-form-item :label="$tt('common.activeTime')">
 							<u--text :text="deviceForm.activeTime"></u--text>
 						</u-form-item>
 
@@ -121,7 +121,7 @@
 							<u-modal :show="show" :title="modalTitle" :content="content" showCancelButton
 								@confirm="confirm" @cancel="cancel"></u-modal>
 							<u-button type="error" @click="handleDelete" size="small" :disabled="disabled"
-								customStyle="margin:10px;">删除设备</u-button>
+								customStyle="margin:10px;">{{$tt('common.deleteDevice')}}</u-button>
 
 						</view>
 					</view>

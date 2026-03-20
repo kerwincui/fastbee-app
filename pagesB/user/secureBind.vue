@@ -1,18 +1,18 @@
 <template>
 	<page-meta>
-		<navigation-bar title="解除微信绑定" title-align="center" background-color="#007AFF" />
+		<navigation-bar :title="$tt('navBar.unbind')" title-align="center" background-color="#007AFF" />
 	</page-meta>
 	<view class="secure-bind-wrap">
 		<view class="main-wrap">
 			<u--form :model="form" :rules="rules" ref="form" labelWidth="31">
 				<u-form-item prop="password" borderBottom>
-					<u--input v-model="form.password" type="password" clearable border="none" placeholder="请输入密码"
+					<u--input v-model="form.password" type="password" clearable border="none" :placeholder="$tt('common.PleaseIpt')"
 						prefixIcon="lock-fill" prefixIconStyle="font-size: 44rpx; color: #3c9cff; margin-right: 10rpx"
 						:clearable="true"></u--input>
 				</u-form-item>
 			</u--form>
 			<view style="margin-top: 40rpx;">
-				<u-button type="primary" text="解 除" @click="handleSecureUnbundle()"></u-button>
+				<u-button type="primary" :text="$tt('avatar.relieve')" @click="handleSecureUnbundle()"></u-button>
 			</view>
 		</view>
 	</view>
@@ -33,7 +33,7 @@
 						required: true,
 						min: 5,
 						max: 20,
-						message: '请输入密码',
+						message: this.$tt('common.PleaseIpt'),
 						trigger: ['blur', 'change']
 					},
 				}

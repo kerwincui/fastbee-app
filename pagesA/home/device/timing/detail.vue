@@ -1,7 +1,7 @@
 <template>
 	<view class="device-timing-detail-wrap">
 		<view class="name-wrap">
-			<u--input clearable border="false" placeholder="请输入名称"
+			<u--input clearable border="false" :placeholder="$tt('timing.timingName')"
 				:customStyle="{ backgroundColor: '#fff',  padding: '12px 30rpx', borderRadius: '10rpx' }" fontSize="16"
 				v-model="timingData.jobName"></u--input>
 		</view>
@@ -9,7 +9,7 @@
 			<view class="cell-group-wrap">
 				<u-cell-group :border="false">
 					<view class="cell-wrap">
-						<u-cell size="large" :border="false" title="定时状态">
+						<u-cell size="large" :border="false" :title="$tt('sceneTiming.status')">
 							<u-switch v-model="timingData.status" slot="value" activeValue="0" inactiveValue="1"
 								activeColor="#3C9CFF" inactiveColor="#dbdbdb" size="18"></u-switch>
 						</u-cell>
@@ -20,26 +20,26 @@
 				<view class="form-wrap">
 					<u--form errorType="toast" labelPosition="left" labelWidth="80" :labelStyle="{ fontSize: '32rpx' }">
 						<view class="form-item-wrap">
-							<u-form-item label="时间" @click="isTime = true">
-								<u--input v-model="timingData.time" border="none" inputAlign="right" placeholder="请选择时间"
+							<u-form-item :label="$tt('sceneTiming.time')" @click="isTime = true">
+								<u--input v-model="timingData.time" border="none" inputAlign="right" :placeholder="$tt('sceneTiming.selectTime')"
 									disabledColor="#fff" disabled :customStyle="{ marginRight: '20rpx' }" />
 								<u-icon slot="right" name="arrow-right"></u-icon>
 							</u-form-item>
 						</view>
 						<view class="form-item-wrap">
-							<u-form-item label="重复" @click="isRepeat = true">
+							<u-form-item :label="$tt('sceneTiming.again')" @click="isRepeat = true">
 								<u--input v-model="timingData.repeat" border="none" inputAlign="right"
-									placeholder="请选择星期" disabledColor="#fff" disabled
+									:placeholder="$tt('sceneTiming.selectWeek')" disabledColor="#fff" disabled
 									:customStyle="{ marginRight: '20rpx' }" />
 								<u-icon slot="right" name="arrow-right"></u-icon>
 							</u-form-item>
 						</view>
 						<view class="form-item-wrap">
-							<u-form-item label="CRON">
+							<u-form-item :label="$tt('product.operator')">
 								<template slot="right">
 									<u-radio-group v-model="timingData.isAdvance">
-										<u-radio :customStyle="{marginRight: '30rpx'}" label="默认" :name="0"></u-radio>
-										<u-radio :customStyle="{marginRight: '10rpx'}" label="自定义" :name="1"
+										<u-radio :customStyle="{marginRight: '30rpx'}" :label="$tt('sceneTiming.default')" :name="0"></u-radio>
+										<u-radio :customStyle="{marginRight: '10rpx'}" :label="$tt('sceneTiming.auto')" :name="1"
 											disabled></u-radio>
 									</u-radio-group>
 								</template>
@@ -48,13 +48,13 @@
 						<view class="form-item-wrap">
 							<u-form-item>
 								<!-- #ifndef APP-NVUE -->
-								<u-input v-model="timingData.cronExpression" placeholder="请输入CRON" disabled>
+								<u-input v-model="timingData.cronExpression" :placeholder="$tt('sceneTiming.inputCRON')" disabled>
 								<!-- #endif -->
 									<!-- #ifdef APP-NVUE -->
-									<u--input v-model="timingData.cronExpression" placeholder="请输入CRON" disabled>
+									<u--input v-model="timingData.cronExpression" :placeholder="$tt('sceneTiming.inputCRON')" disabled>
 									<!-- #endif -->
 										<template slot="suffix">
-											<u-button text="生成表达式" icon="calendar" type="primary" size="mini"
+											<u-button :text="$tt('sceneTiming.expression')" icon="calendar" type="primary" size="mini"
 												disabled></u-button>
 										</template>
 								<!-- #ifndef APP-NVUE -->
@@ -71,14 +71,14 @@
 			<view class="execute-wrap">
 				<view class="title-wrap">
 					<view class="left-wrap">
-						<text class="title">执行动作</text>
+						<text class="title">{{$tt('sceneTiming.executeAction')}}</text>
 					</view>
 					<view class="right-wrap">
 						<u-icon name="plus-circle-fill" size="24" color='#3c9cff' bold @click="handleAddModel"></u-icon>
 					</view>
 				</view>
 				<view v-if="timingData.actions.length === 0" class="empty-cell" @click="handleAddModel">
-					<view class="text">添加任务</view>
+					<view class="text">{{$tt('sceneTiming.addTask')}}</view>
 				</view>
 				<view v-else class="swipe-action-wrap">
 					<u-swipe-action autoClose>
@@ -115,7 +115,7 @@
 			</view>
 
 			<view class="btn-save-wrap">
-				<u-button type="primary" :customStyle="{ height: '96rpx' }" size="normal" text="保存"
+				<u-button type="primary" :customStyle="{ height: '96rpx' }" size="normal" :text="$tt('common.save')"
 					@click="handleSave"></u-button>
 			</view>
 		</view>
@@ -129,32 +129,32 @@
 				@close="isRepeat = false">
 				<view class="repeat-popup-wrap">
 					<view class="nav">
-						<text @click="isRepeat = false">取消</text>
-						<text @click="handleRepeatConfirm">确认</text>
+						<text @click="isRepeat = false">{{$tt('common.cancel')}}</text>
+						<text @click="handleRepeatConfirm">{{$tt('common.confirm')}}</text>
 					</view>
 					<view class="radio-group-wrap">
 						<u-checkbox-group v-model="timingData.repeatValue" :borderBottom="false" placement="column"
 							iconPlacement="right">
 							<view class="radio-wrap">
-								<u-checkbox label="周一" :name="2" iconSize="16"></u-checkbox>
+								<u-checkbox :label="$tt('sceneTiming.monday')" :name="2" iconSize="16"></u-checkbox>
 							</view>
 							<view class="radio-wrap">
-								<u-checkbox label="周二" :name="3" iconSize="16"></u-checkbox>
+								<u-checkbox :label="$tt('sceneTiming.tuesday')" :name="3" iconSize="16"></u-checkbox>
 							</view>
 							<view class="radio-wrap">
-								<u-checkbox label="周三" :name="4" iconSize="16"></u-checkbox>
+								<u-checkbox :label="$tt('sceneTiming.wednesday')" :name="4" iconSize="16"></u-checkbox>
 							</view>
 							<view class="radio-wrap">
-								<u-checkbox label="周四" :name="5" iconSize="16"></u-checkbox>
+								<u-checkbox :label="$tt('sceneTiming.thursday')" :name="5" iconSize="16"></u-checkbox>
 							</view>
 							<view class="radio-wrap">
-								<u-checkbox label="周五" :name="6" iconSize="16"></u-checkbox>
+								<u-checkbox :label="$tt('sceneTiming.friday')" :name="6" iconSize="16"></u-checkbox>
 							</view>
 							<view class="radio-wrap">
-								<u-checkbox label="周六" :name="7" iconSize="16"></u-checkbox>
+								<u-checkbox :label="$tt('sceneTiming.saturday')" :name="7" iconSize="16"></u-checkbox>
 							</view>
 							<view class="radio-wrap">
-								<u-checkbox label="周日" :name="1" iconSize="16"></u-checkbox>
+								<u-checkbox :label="$tt('sceneTiming.sunday')" :name="1" iconSize="16"></u-checkbox>
 							</view>
 						</u-checkbox-group>
 					</view>
@@ -164,15 +164,15 @@
 			<u-popup :show="isModel" :round="5" mode="bottom" bgColor="#eef3f7" :closeOnClickOverlay="true"
 				@close="isModel = false">
 				<view class="model-popup-wrap">
-					<view class="title">物模型选择</view>
+					<view class="title">{{$tt('product.selectThingModel')}}</view>
 					<u-radio-group>
 						<view class="cell-group-wrap">
 							<u-cell-group :border="false">
 								<view class="cell-wrap">
-									<u-cell title="属性" :name="1" :border="false" isLink @click="goToModelList"></u-cell>
+									<u-cell :title="$tt('product.attribute')" :name="1" :border="false" isLink @click="goToModelList"></u-cell>
 								</view>
 								<view class="cell-wrap">
-									<u-cell title="功能" :name="2" :border="false" isLink @click="goToModelList"></u-cell>
+									<u-cell :title="$tt('product.function')" :name="2" :border="false" isLink @click="goToModelList"></u-cell>
 								</view>
 							</u-cell-group>
 						</view>
@@ -193,7 +193,6 @@
 				isTime: false,
 				isRepeat: false,
 				isModel: false,
-				swipeOptions: [{ text: '删除', style: { backgroundColor: '#f56c6c' } }],
 				timingData: {
 					actions: []
 				}
@@ -218,6 +217,11 @@
 			this.isModel = false;
 			// 保存当前页面数据
 			uni.setStorageSync('timingData', this.timingData);
+		},
+		computed: {
+			swipeOptions () {
+				return [{ text: this.$tt('sceneTiming.swipeDelete'), style: { backgroundColor: '#f56c6c' } }]
+			}
 		},
 		methods: {
 			// 获取一键任务详情
@@ -267,25 +271,12 @@
 			},
 			// 获取repeat名称
 			getRepeatName (repeatValue) {
+				const dayKeys = { 2: 'sceneTiming.monday', 3: 'sceneTiming.tuesday', 4: 'sceneTiming.wednesday', 5: 'sceneTiming.thursday', 6: 'sceneTiming.friday', 7: 'sceneTiming.saturday', 1: 'sceneTiming.sunday' };
 				const list = repeatValue.map(item => {
-					if (item === 2) {
-						return '周一'
-					} else if (item === 3) {
-						return '周二'
-					} else if (item === 4) {
-						return '周三'
-					} else if (item === 5) {
-						return '周四'
-					} else if (item === 6) {
-						return '周五'
-					} else if (item === 7) {
-						return '周六'
-					} else if (item === 1) {
-						return '周日'
-					}
+					return this.$tt(dayKeys[item] || 'sceneTiming.sunday');
 				})
 				if (list.length === 7) {
-					return '每天';
+					return this.$tt('sceneTiming.everyDay');
 				} else {
 					return list.join(',');
 				}
@@ -362,14 +353,14 @@
 				if (!jobName) {
 					uni.showToast({
 						icon: 'none',
-						title: '定时名称不能为空',
+						title: this.$tt('sceneTiming.timingNameEmpty'),
 					});
 					return
 				};
 				if (actions.length === 0) {
 					uni.showToast({
 						icon: 'none',
-						title: '执行任务不能为空',
+						title: this.$tt('sceneTiming.taskEmpty'),
 					});
 					return
 				};
@@ -380,7 +371,7 @@
 						if (res.code === 200) {
 							uni.showToast({
 								icon: 'none',
-								title: '编辑成功',
+								title: this.$tt('sceneTiming.editSuccess'),
 							});
 							uni.navigateBack({ delta: 1 });
 						}
@@ -390,7 +381,7 @@
 						if (res.code === 200) {
 							uni.showToast({
 								icon: 'none',
-								title: '新增成功',
+								title: this.$tt('sceneTiming.addSuccess'),
 							});
 							uni.navigateBack({ delta: 1 });
 						}

@@ -1,5 +1,5 @@
 <template>
-	<page-meta><navigation-bar title="最新动态" title-align="center" background-color="#007AFF" /></page-meta>
+	<page-meta><navigation-bar :title="$tt('navBar.news')" title-align="center" background-color="#007AFF" /></page-meta>
 	<view class="container">
 		<u-swiper v-if="listSwiper.length" :list="listSwiper" keyName="imgUrl" indicator indicatorMode="line"
 			@click="gotoSwiperDetail" circular></u-swiper>
@@ -8,7 +8,7 @@
 				style="margin-top:30px;display:flex;flex-direction:row; justify-content:space-between;align-items: flex-end;">
 				<view><u--text prefixIcon="grid-fill" iconStyle="font-size: 16px;color:#606266"
 						:text="item.categoryName" bold color="#606266"></u--text></view>
-				<view @click="gotoCategoryTrend(item.categoryId, item.categoryName)"><u--text text="查看更多 > "
+				<view @click="gotoCategoryTrend(item.categoryId, item.categoryName)"><u--text :text="$tt('scene.seeMore')"
 						color="#606266" customStyle="font-size:12px;"></u--text></view>
 			</view>
 			<u-line margin="5px 0 15px 0"></u-line>

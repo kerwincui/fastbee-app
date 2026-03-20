@@ -1,93 +1,103 @@
 <template>
 	<view class="login-wrap">
+		<!-- 顶部导航 -->
 		<view class="top-wrap">
-			<u--image src="/static/logo-1.png" width="200" height="60" customStyle="margin:0 auto;"></u--image>
+			<view class="back-btn">
+				<u-icon name="arrow-left" color="#333333" size="18"></u-icon>
+			</view>
+			<view class="register" @click="handleRegister()">{{ $tt('navBar.registration') }}</view>
+			<image class="img" src="/static/common/fastbee1_blue.png" mode="widthFix"></image>
 		</view>
 
 		<view class="main-wrap">
-			<u--text size="18" type="info" bold margin="20rpx 0" text="账号登录"></u--text>
-			<u--form :model="loginForm" :rules="rules" ref="form" labelWidth="31">
-				<u-form-item prop="username" borderBottom>
-					<u--input
-						v-model="loginForm.username"
-						clearable
-						border="none"
-						placeholder="请输入用户名"
-						prefixIcon="account-fill"
-						prefixIconStyle="font-size: 44rpx; color: #3c9cff; margin-right: 10rpx"
-						:clearable="true"
-					></u--input>
-				</u-form-item>
-				<u-form-item prop="password" borderBottom>
-					<u--input
-						v-model="loginForm.password"
-						type="password"
-						clearable
-						border="none"
-						placeholder="请输入密码"
-						prefixIcon="lock-fill"
-						prefixIconStyle="font-size: 44rpx; color: #3c9cff; margin-right: 10rpx"
-						:clearable="true"
-					></u--input>
-				</u-form-item>
-				<u-form-item prop="code" borderBottom>
-					<!-- 注意：由于兼容性差异，如果需要使用前后插槽，nvue下需使用u--input，非nvue下需使用u-input -->
-					<u-input placeholder="请输入验证码" v-model="loginForm.code" border="none" prefixIcon="integral-fill" prefixIconStyle="font-size: 44rpx; color: #3c9cff; margin-right: 10rpx">
-						<template slot="suffix">
-							<u--image :src="codeUrl" width="240rpx" height="60rpx" @click="getCode"></u--image>
-						</template>
-					</u-input>
-				</u-form-item>
-				<view style="margin-top: 40rpx"><u-button type="primary" text="登录" @click="handleLogin()"></u-button></view>
-			</u--form>
-			<view class="register-wrap">
-				<view>
-					<u--text lines="1" text="演示账号: fastbee 123456" type="info" size="14"></u--text>
-				</view>
-
-				<view class="now-btn">
-					<u--text text="现在注册" type="primary" size="14" @click="handleRegister"></u--text>
-				</view>
+			<view>
+				<text class="title">{{ $tt('login.accountLogin') }}</text>
 			</view>
+
+			<view class="form">
+				<u--form :model="loginForm" :rules="rules" ref="form" labelWidth="0">
+					<u-form-item prop="username">
+						<uni-easyinput
+							v-model="loginForm.username"
+							clearable
+							:inputBorder="false"
+							:placeholder="$tt('login.inputUserName')"
+							prefixIcon="person"
+							prefixIconStyle="font-size: 44rpx; margin-right: 10rpx;"
+						></uni-easyinput>
+					</u-form-item>
+					<u-form-item prop="password">
+						<uni-easyinput
+							prefixIcon="locked"
+							prefixIconStyle="font-size: 44rpx; margin-right: 10rpx"
+							type="password"
+							:inputBorder="false"
+							v-model="loginForm.password"
+							:placeholder="$tt('login.inputPassword')"
+						></uni-easyinput>
+					</u-form-item>
+					<u-form-item prop="code">
+						<uni-easyinput :placeholder="$tt('login.inputCode')" v-model="loginForm.code" :inputBorder="false" prefixIcon="checkbox" prefixIconStyle="font-size: 44rpx; margin-right: 10rpx;">
+							<template slot="right">
+								<div style="margin-right: 10rpx">
+									<u--image :src="codeUrl" width="186rpx" height="68rpx" radius="12rpx" @click="getCode"></u--image>
+								</div>
+							</template>
+						</uni-easyinput>
+					</u-form-item>
+
+					<!-- 记住密码和忘记密码 -->
+					<view prop="rememberMe" style="display: flex; justify-content: space-between; padding-top: 28rpx">
+						<view>
+							<u-checkbox-group @change="handleRememberCheckbox" size="34rpx">
+								<label>
+									<u-checkbox :checked="loginForm.rememberMe" style="transform: scale(1)" />
+								</label>
+								<text style="font-size: 28rpx">
+									{{ $tt('login.remember') }}
+								</text>
+							</u-checkbox-group>
+						</view>
+						<view style="font-size: 28rpx; color: #486ff2" @click="handleForgetPassword">
+							{{ $tt('login.forgetPassword') }}
+						</view>
+					</view>
+
+					<view style="margin-top: 60rpx">
+						<button class="Login-button" @click="handleLogin()">{{ $tt('login.login') }}</button>
+					</view>
+				</u--form>
+			</view>
+
+			<!-- 第三方登录 -->
 			<view class="footer-wrap">
-				<view class="clause">
-					<checkbox-group @change="handleClauseCheckbox">
-						<label>
-							<checkbox :checked="isClause" style="transform: scale(0.6)" />
-						</label>
-						<text class="check_text">
-							<text>已阅读并同意</text>
-							<text class="service" @click="handleService">服务协议</text>
-							<text>与</text>
-							<text class="privacy" @click="handlePrivacy">隐私政策</text>
-						</text>
-					</checkbox-group>
+				<!-- #ifdef APP-PLUS ||MP-WEIXIN-->
+				<view class="divider-wrap">
+					<u-divider :text="$tt('login.thirdPartyLogin')" textColor="#999999" lineColor="#D8D8D8"></u-divider>
 				</view>
-				<view class="tipbox">
-					<!-- #ifdef APP-PLUS ||MP-WEIXIN-->
-					<view class="divider-wrap">
-						<u-divider text="第三方登录" textColor="#999999" lineColor="#D8D8D8"></u-divider>
+				<!-- #endif -->
+				<view class="otherUser">
+					<!-- 微信登录 -->
+					<!-- #ifdef APP-PLUS -->
+					<view class="item">
+						<uni-icons style="background-color: #e3edff; padding: 18rpx 20rpx; border-radius: 12rpx" type="weixin" size="24" color="#045FFA" @click="handleWeChatLogin()"></uni-icons>
+						<text class="text">{{ $tt('login.weChat') }}</text>
 					</view>
 					<!-- #endif -->
-					<view class="otherUser">
-						<!-- 微信登录 -->
-						<!-- #ifdef APP-PLUS -->
-						<view class="item">
-							<uni-icons style="background-color: #e3edff; padding: 18rpx 20rpx; border-radius: 12rpx" type="weixin" size="24" color="#045FFA" @click="handleWeChatLogin()"></uni-icons>
-							<text class="text">微信登录</text>
+					<!-- 微信小程序，手机一键登录 -->
+					<!-- #ifdef MP-WEIXIN -->
+					<view class="item">
+						<uni-icons style="background-color: #e3edff; padding: 18rpx 20rpx; border-radius: 12rpx" type="phone-filled" size="24" color="#486FF2" @click="handleWeChatOneClickLogin"></uni-icons>
+						<text class="text">{{ $tt('login.mobileLogin') }}</text>
+						<!-- 短信登录 -->
+						<view class="item" @click="handleSmsLogin">
+							<uni-icons style="background-color: #e3edff; padding: 18rpx 20rpx; border-radius: 12rpx" type="chat-filled" size="24" color="#045FFA"></uni-icons>
+							<text class="text">{{ $tt('login.smsLogin') }}</text>
 						</view>
-						<!-- #endif -->
-						<!-- 微信小程序，手机一键登录 -->
-						<!-- #ifdef MP-WEIXIN -->
-						<view class="item">
-							<uni-icons style="background-color: #e3edff; padding: 18rpx 20rpx; border-radius: 12rpx" type="phone-filled" size="24" color="#486FF2" @click="handleWeChatOneClickLogin"></uni-icons>
-							<text class="text">手机快捷登录</text>
-						</view>
-						<!-- #endif -->
 					</view>
+					<!-- #endif -->
 				</view>
 			</view>
-			<view class="copyright"><text>Copyright © 2022-2026 FastBee All Rights Reserved.</text></view>
 		</view>
 		<view class="other-wrap">
 			<!-- 微信授权弹出框 -->
@@ -96,14 +106,17 @@
 				<u-popup :show="isShowPop" mode="bottom" :round="10" closeable="true" @close="isShowPop = false">
 					<view class="content-wrap">
 						<u--image :showLoading="true" src="/static/common/fastbee1_blue.png" width="260rpx" height="90rpx" customStyle="float:left"></u--image>
-						<text class="title">欢迎登录峰信物联</text>
+						<text class="title">{{ $tt('login.welcomeToLogin') }}</text>
 						<view class="btn-login">
-							<u-button open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" @click="isShowPop = false" type="success">手机授权登录</u-button>
+							<u-button open-type="getPhoneNumber" @getphonenumber="getPhoneNumber" @click="isShowPop = false" type="success">{{ $tt('login.mobileLogin') }}</u-button>
 						</view>
 					</view>
 				</u-popup>
 			</view>
 			<!-- #endif -->
+			<view class="copyright">
+				<text>{{ $tt('login.copyright') }}</text>
+			</view>
 		</view>
 	</view>
 </template>
@@ -117,10 +130,9 @@ export default {
 		return {
 			token: '',
 			codeUrl: '',
-			isClause: false,
 			loginForm: {
-				username: 'fastbee',
-				password: '123456',
+				username: '',
+				password: '',
 				rememberMe: false,
 				code: '',
 				uuid: '',
@@ -131,7 +143,7 @@ export default {
 					min: 2,
 					max: 20,
 					required: true,
-					message: '请输入用户名',
+					message: this.$tt('login.inputUserName'),
 					trigger: ['blur', 'change'],
 				},
 				password: {
@@ -139,23 +151,21 @@ export default {
 					required: true,
 					min: 5,
 					max: 20,
-					message: '请输入密码',
+					message: this.$tt('login.inputPassword'),
 					trigger: ['blur', 'change'],
 				},
 				code: {
 					type: 'integer',
 					required: true,
-					message: '请输入验证码',
+					message: this.$tt('login.inputCode'),
 					trigger: ['blur', 'change'],
 				},
 			},
-			isShowPop: false,
 		};
 	},
 	mounted() {
 		this.getToken();
 		if (this.token != '' && this.token != null) {
-			// 跳转主页
 			uni.switchTab({
 				url: '/pages/tabBar/home/index',
 			});
@@ -165,52 +175,37 @@ export default {
 		}
 	},
 	methods: {
-		handleLogin() {
-			this.$refs.form
-				.validate()
-				.then((res) => {
-					if (!this.isClause) {
-						uni.showToast({
-							icon: 'none',
-							title: '请阅读并勾选协议',
-						});
-						return;
-					}
-					// 调用登录
-					this.$api.common.login(this.loginForm).then(async (res) => {
-						if (res.code == 200) {
-							// 存储token和账号
-							this.saveToken(res.token);
-							this.saveAccount();
-							// 获取用户信息
-							let profile = await this.getProfile();
-							uni.$u.vuex('profile', profile);
-							// 跳转主页
-							uni.switchTab({
-								url: '/pages/tabBar/home/index',
-							});
-						} else {
-							if (res.msg) {
-								uni.showToast({
-									icon: 'none',
-									title: res.msg,
-									complete: (res) => {
-										setTimeout(() => {
-											this.getCode();
-										}, 1500);
-									},
-								});
-							}
-						}
+		async handleLogin() {
+			try {
+				await this.$refs.form.validate();
+				uni.showLoading({ title: this.$tt('login.loginInProgress'), mask: true });
+				const res = await this.$api.common.login(this.loginForm);
+				if (res.code === 200) {
+					this.saveToken(res.token);
+					const profile = await this.getProfile();
+					uni.$u.vuex('profile', profile);
+					uni.hideLoading();
+					uni.reLaunch({
+						url: '/pages/tabBar/home/index',
 					});
-				})
-				.catch((errors) => {
-					uni.$u.toast('账号信息不能为空');
-				});
+				} else {
+					uni.hideLoading();
+					if (res.msg) {
+						uni.$u.toast(res.msg);
+					}
+					setTimeout(() => {
+						this.getCode();
+					}, 1500);
+				}
+			} catch (err) {
+				uni.hideLoading();
+				console.error('Login Error:', err);
+				const isFormError = Array.isArray(err) || (typeof err === 'boolean' && !err);
+				if (isFormError) {
+					uni.$u.toast(this.$tt('login.accontMsg'));
+				}
+			}
 		},
-		// 微信登录
-
-		// 获取验证码
 		getCode() {
 			this.$api.common
 				.captchaImage()
@@ -223,12 +218,15 @@ export default {
 					this.$u.toast(err.msg);
 				});
 		},
-		// 用户注册
 		handleRegister() {
 			uni.$u.route('/pages/login/register');
 		},
-
-		// 获取用户信息
+		handleSmsLogin() {
+			uni.$u.route('/pages/login/smsLogin');
+		},
+		handleForgetPassword() {
+			uni.$u.route('/pagesB/user/resetPsd');
+		},
 		getProfile() {
 			return new Promise((resolve, reject) => {
 				getProfile()
@@ -241,213 +239,111 @@ export default {
 			});
 		},
 		saveToken(token) {
-			// 本地缓存存储token
 			uni.setStorageSync('token', token);
-			// vuex存储token
 			uni.$u.vuex('vuex_token', token);
 		},
 		getToken() {
-			// 本地缓存获取token
 			this.token = uni.getStorageSync('token');
-			// vuex存储token
 			uni.$u.vuex('vuex_token', this.token);
 		},
-		saveAccount() {
-			// 本地缓存存储
-			uni.setStorageSync('username', this.loginForm.username);
-			uni.setStorageSync('password', this.loginForm.password);
-		},
-		//微信小程序登录获取手机号
-		getPhoneNumber(e) {
-			let that = this;
-			wx.login({
-				success(res) {
-					if (e.detail.code && res.code) {
-						console.log('用户授权成功');
-						//发起网络请求
-						wx.request({
-							url: projectConfig.baseUrl + '/wechat/miniLogin',
-							data: {
-								code: res.code,
-								phoneCode: e.detail.code,
-							},
-							method: 'post',
-							success: async (res) => {
-								if (res.data.code == 200) {
-									// 存储token和账号
-									const token = wx.setStorageSync('token', res.data.data.token);
-									that.saveToken(res.data.data.token);
-									that.saveAccount();
-									// 获取用户信息
-									let profile = await that.getProfile();
-									uni.$u.vuex('profile', profile);
-									// 跳转主页
-									wx.switchTab({
-										url: '/pages/tabBar/home/index',
-									});
-								} else {
-									wx.showToast({
-										icon: 'none',
-										mask: true,
-										title: res.data.msg,
-										duration: 3000,
-									});
-								}
-							},
-						});
-					} else {
-						console.log('用户拒绝授权');
-					}
-				},
-			});
-		},
-		// 微信登录
-		async handleWeChatLogin() {
-			uni.showLoading({
-				title: '登录中',
-				mask: true,
-			});
-			try {
-				const loginRes = await uni.login({
-					provider: 'weixin',
-					onlyAuthorize: false,
-				});
-				// 校验 loginRes code 是否存在
-				if (!loginRes || !loginRes.code) {
-					throw new Error('获取Code失败');
-				}
-				console.log('用户授权成功', loginRes);
-				const authResult = loginRes.authResult || {};
-				const requestData = {
-					code: loginRes.code,
-					accessToken: authResult.access_token,
-					expiresIn: authResult.expires_in,
-					refreshToken: authResult.refresh_token,
-					openId: authResult.openid,
-					unionId: authResult.unionid,
-				};
-				const res = await uni.request({
-					url: projectConfig.baseUrl + '/wechat/mobileLogin',
-					method: 'POST',
-					data: requestData,
-					header: {
-						language: wx.getStorageSync('language') || 'zh-CN',
-					},
-				});
-				const backendData = res.data;
-				if (backendData.code === 200) {
-					if (backendData.data.token) {
-						this.saveToken(backendData.data.token);
-						const profile = await this.getProfile();
-						uni.$u.vuex('profile', profile);
-						uni.switchTab({
-							url: '/pages/tabBar/home/index',
-						});
-					} else {
-						uni.navigateTo({
-							url: '/pagesB/login/bindLogin?bindId=' + backendData.data.bindId,
-						});
-					}
-				} else {
-					throw new Error(backendData.msg || '登录请求异常');
-				}
-			} catch (err) {
-				console.error('微信登录流程异常：', err);
-				uni.$u.toast(err.message || '登录失败，请重试');
-			} finally {
-				uni.hideLoading();
-			}
-		},
-		// 微信一键登录
-		handleWeChatOneClickLogin() {
-			this.isShowPop = true;
-		},
 		getAccount() {
-			// 本地缓存获取
 			let username = uni.getStorageSync('username');
 			let password = uni.getStorageSync('password');
+			let rememberMe = uni.getStorageSync('rememberMe');
 			if (username && username != '') {
 				this.loginForm.username = username;
 			}
 			if (password && password != '') {
-				this.loginForm.password = password;
+				this.loginForm.password = decrypt(password);
+			}
+			if (rememberMe != '') {
+				this.loginForm.rememberMe = rememberMe;
 			}
 		},
-		// 服务协议
-		handleService() {
-			let title = '服务协议';
-			let url = projectConfig.officialWebUrl + 'service-agreement.html';
-			uni.navigateTo({
-				url: `/pages/common/webview/index?title=${title}&url=${url}`,
-			});
-		},
-		// 隐私政策
-		handlePrivacy() {
-			let title = '隐私政策';
-			let url = projectConfig.officialWebUrl + 'privacy-policy.html';
-			uni.navigateTo({
-				url: `/pages/common/webview/index?title=${title}&url=${url}`,
-			});
-		},
-		// 勾选协议
-		handleClauseCheckbox(e) {
-			this.isClause = !this.isClause;
+		handleRememberCheckbox(e) {
+			this.loginForm.rememberMe = !this.loginForm.rememberMe;
 		},
 	},
 };
 </script>
+
 <style lang="scss">
 page {
-	background: #007aff;
 	height: 100%;
+	background-image: linear-gradient(45deg, rgba(216, 216, 216, 0.3) 0, rgba(225, 225, 225, 0) 100%);
 }
 </style>
+
 <style lang="scss" scoped>
 .login-wrap {
-	height: 100%;
+	display: flex;
+	flex-direction: column;
+	padding-top: var(--status-bar-height);
+	height: calc(100vh - var(--status-bar-height));
 
 	.top-wrap {
-		padding-top: 180rpx;
-		height: 420rpx;
+		position: relative;
+		display: flex;
+
+		.back-btn {
+			position: absolute;
+			top: 70rpx;
+			left: 46rpx;
+		}
+
+		.register {
+			position: absolute;
+			top: 70rpx;
+			right: 46rpx;
+			line-height: 36rpx;
+			font-size: 28rpx;
+			font-weight: 400;
+		}
+
+		.img {
+			margin: 0 auto;
+			width: 338rpx;
+			margin-top: 200rpx;
+		}
 	}
 
 	.main-wrap {
-		position: fixed;
-		padding: 40rpx;
-		background: #ffffff;
-		border-top-left-radius: 0;
-		border-top-right-radius: 0;
-		top: 420rpx;
-		left: 0;
-		right: 0;
-		bottom: 0;
+		flex: 1;
+		padding-left: 80rpx;
+		padding-right: 80rpx;
+		margin-top: 60rpx;
+		display: flex;
+		flex-direction: column;
 
-		.register-wrap {
-			margin-top: 30rpx;
+		.title {
+			font-size: 40rpx;
+			letter-spacing: 0.6rpx;
+			font-weight: 400;
+		}
+
+		.form {
+			margin-top: 46rpx;
+		}
+
+		.Login-button {
 			display: flex;
-
-			.now-btn {
-				margin-left: 20rpx;
-			}
+			justify-content: center;
+			align-items: center;
+			height: 98rpx;
+			border-radius: 18rpx;
+			color: #fff;
+			background-color: #486ff2;
+			font-weight: 400;
+			font-size: 32rpx;
+			letter-spacing: 0.6rpx;
 		}
 
 		.footer-wrap {
 			margin-top: auto;
-			margin-top: 38rpx;
-
-			.clause {
-				font-size: 27rpx;
-				display: inline-block;
-				vertical-align: middle;
-				.service,
-				.privacy {
-					color: #486ff2;
-				}
-			}
+			margin-bottom: 38px;
 
 			.tipbox {
 				text-align: center;
-				margin-top: 88rpx;
 
 				.divider-wrap {
 					margin-bottom: 38rpx;
@@ -477,44 +373,23 @@ page {
 				}
 			}
 		}
-		.copyright {
-			position: fixed;
-			left: 0;
-			bottom: 0;
-			width: 100%;
-			line-height: 40px;
-			padding: 0 10px;
-			background-color: #fff;
-			text-align: center;
-			font-size: 12px;
-			color: #999;
-			z-index: 999;
-			padding-bottom: env(safe-area-inset-bottom);
-			box-sizing: border-box;
-		}
 	}
 
-	.other-wrap {
-		.one-click-login-pop-wrap {
-			.content-wrap {
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				margin-top: 90rpx;
-
-				.title {
-					margin-top: 30rpx;
-					font-size: 36rpx;
-				}
-
-				.btn-login {
-					margin-top: 100rpx;
-					margin-bottom: 60rpx;
-					width: 320rpx;
-					border-radius: 20rpx;
-				}
-			}
-		}
+	.copyright {
+		font-size: 16rpx;
+		text-align: center;
+		color: #999;
+		padding: 20rpx 0;
+		padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
 	}
+}
+
+::v-deep .uni-easyinput__content-input {
+	font-size: 32rpx;
+	height: 88rpx;
+}
+
+::v-deep .uni-easyinput__content {
+	border-radius: 18rpx;
 }
 </style>

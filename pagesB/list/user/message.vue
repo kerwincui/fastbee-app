@@ -1,5 +1,5 @@
 <template>
-	<page-meta><navigation-bar title="消息" title-align="center" background-color="#007AFF" /></page-meta>
+	<page-meta><navigation-bar :title="$tt('message.message')" title-align="center" background-color="#007AFF" /></page-meta>
 	<view class="container">
 		<view v-for="(item, index) in list" :key="index" class="card" @tap="gotoDetail(item.noticeId)">
 			<view style="margin-bottom:10px;">
@@ -16,8 +16,8 @@
 				</u-col>
 				<u-col :span="4">
 					<view style="width:38px;">
-						<u-tag text="通知" type="warning" size="mini" :plain="true" v-if="item.noticeType == 1"></u-tag>
-						<u-tag text="公告" type="success" size="mini" :plain="true" v-if="item.noticeType == 2"></u-tag>
+					<u-tag :text="$tt('message.inform')" type="warning" size="mini" :plain="true" v-if="item.noticeType == 1"></u-tag>
+					<u-tag :text="$tt('message.notice')" type="success" size="mini" :plain="true" v-if="item.noticeType == 2"></u-tag>
 					</view>
 				</u-col>
 			</u-row>

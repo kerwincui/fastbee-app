@@ -5,20 +5,20 @@
 	<view class="device-group-add-wrap">
 		<view class="main-wrap">
 			<u--form :model="form" :rules="rules" ref="form" labelWidth="60" labelAlign="center">
-				<u-form-item label="名称" prop="groupName" borderBottom>
-					<u--input v-model="form.groupName" border="none" placeholder="请输入分组名称" :clearable="true"></u--input>
+				<u-form-item :label="$tt('group.name')" prop="groupName" borderBottom>
+					<u--input v-model="form.groupName" border="none" :placeholder="$tt('group.inputName')" :clearable="true"></u--input>
 				</u-form-item>
-				<u-form-item label="排序" prop="groupOrder" borderBottom>
-					<u--input v-model="form.groupOrder" type="number" border="none" placeholder="请输入分组排序"
+				<u-form-item :label="$tt('group.sort')" prop="groupOrder" borderBottom>
+					<u--input v-model="form.groupOrder" type="number" border="none" :placeholder="$tt('group.inputSort')"
 						:clearable="true"></u--input>
 				</u-form-item>
-				<u-form-item label="备注" prop="remark" borderBottom>
-					<u--input v-model="form.remark" border="none" placeholder="请输入内容" :clearable="true"></u--input>
+				<u-form-item :label="$tt('group.remark')" prop="remark" borderBottom>
+					<u--input v-model="form.remark" border="none" :placeholder="$tt('group.content')" :clearable="true"></u--input>
 				</u-form-item>
 			</u--form>
 			<view style="margin-top:40rpx; display:flex;">
-				<u-button type="error" v-if="isUpdate" @tap="handleDelete()" customStyle="margin:10px;">删除</u-button>
-				<u-button type="primary" @tap="handleSubmitForm" customStyle="margin:10px;">保存</u-button>
+				<u-button type="error" v-if="isUpdate" @tap="handleDelete()" customStyle="margin:10px;">{{ $tt('common.delete') }}</u-button>
+				<u-button type="primary" @tap="handleSubmitForm" customStyle="margin:10px;">{{ $tt('common.save') }}</u-button>
 			</view>
 		</view>
 	</view>
@@ -30,7 +30,7 @@
 	export default {
 		data () {
 			return {
-				title: '添加分组',
+				title: this.$tt('group.addGroup'),
 				isUpdate: false,
 				// 表单参数
 				form: {
@@ -43,13 +43,13 @@
 					'groupName': {
 						type: 'string',
 						required: true,
-						message: '分组名称不能为空',
+						message: this.$tt('group.groupName'),
 						trigger: ['blur', 'change']
 					},
 					'groupOrder': {
 						type: 'number',
 						required: true,
-						message: '序号不能为空',
+						message: this.$tt('group.serialNumber'),
 						trigger: ['blur', 'change']
 					},
 				}
@@ -59,7 +59,7 @@
 			if (option.groupId) {
 				this.form.groupId = option.groupId;
 				this.getInfo();
-				this.title = '修改分组';
+				this.title = this.$tt('group.updateGroup');
 				this.isUpdate = true;
 			}
 		},
@@ -72,10 +72,10 @@
 			// 提交数据
 			handleSubmitForm () {
 				this.$refs.form.validate().then(res => {
-					uni.showLoading({ title: '提交中...' });
+					uni.showLoading({ title: this.$tt('group.submit') });
 					if (this.form.groupId != null) {
 						updateGroup(this.form).then(response => {
-							uni.showToast({ icon: 'success', title: '修改成功' });
+							uni.showToast({ icon: 'success', title: this.$tt('common.updateSuccessful') });
 							setTimeout(() => {
 								uni.navigateBack({
 									delta: 1,
@@ -101,7 +101,7 @@
 						});
 					} else {
 						addGroup(this.form).then(response => {
-							uni.showToast({ icon: 'success', title: '新增成功' });
+							uni.showToast({ icon: 'success', title: this.$tt('common.addSuccessful') });
 							setTimeout(() => {
 								uni.navigateBack({
 									delta: 1,
@@ -131,11 +131,11 @@
 			// 删除
 			handleDelete () {
 				uni.showModal({
-					title: '系统提示',
-					content: '确定删除当前分组吗？',
+					title: this.$tt('group.system'),
+					content: this.$tt('group.delete'),
 					success: result => {
 						if (result.confirm) {
-							uni.showLoading({ title: '删除中...' });
+							uni.showLoading({ title: this.$tt('group.deleting') });
 							delGroup(this.form.groupId).then(res => {
 								if (res) {
 									uni.showToast({

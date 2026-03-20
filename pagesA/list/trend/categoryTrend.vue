@@ -1,5 +1,5 @@
 <template>
-	<page-meta><navigation-bar title="分类动态" title-align="center" background-color="#007AFF" /></page-meta>
+	<page-meta><navigation-bar :title="$tt('navBar.classification')" title-align="center" background-color="#007AFF" /></page-meta>
 	<view class="container">
 		<view style="margin-top: 20px">
 			<view><u--text prefixIcon="grid-fill" iconStyle="font-size: 16px;color:#606266" :text="categoryName" bold color="#606266"></u--text></view>

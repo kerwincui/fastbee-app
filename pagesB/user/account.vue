@@ -2,7 +2,7 @@
 	<view class="container">
 		<view class="form-wrap">
 			<u--form :model="accountForm" :rules="rules" ref="form" label-width="140rpx">
-				<u-form-item prop="avatarUrl" label="用户头像" borderBottom @click="handleToAvatar">
+				<u-form-item prop="avatarUrl" :label="$tt('account.avatar')" borderBottom @click="handleToAvatar">
 					<view class="item-right" slot="right">
 						<image :src="avatarUrl ? avatarUrl : '/static/avatar.png'"
 							style="width: 80rpx; border-radius: 10rpx;" mode="widthFix">
@@ -10,40 +10,40 @@
 						<u-icon name="arrow-right"></u-icon>
 					</view>
 				</u-form-item>
-				<u-form-item prop="nickName" label="用户昵称" borderBottom>
+				<u-form-item prop="nickName" :label="$tt('account.nikeName')" borderBottom>
 					<view class="item-right" slot="right">
 						<u--input v-model="accountForm.nickName" clearable border="none" inputAlign="right"
-							placeholder="请输入用户昵称"></u--input>
+							:placeholder="$tt('account.inputNickname')"></u--input>
 						<u-icon name="arrow-right"></u-icon>
 					</view>
 				</u-form-item>
-				<u-form-item prop="email" label="电子邮箱" borderBottom>
+				<u-form-item prop="email" :label="$tt('account.email')" borderBottom>
 					<view class="item-right" slot="right">
 						<u--input v-model="accountForm.email" clearable border="none" inputAlign="right"
-							placeholder="请输入电子邮箱"></u--input>
+							:placeholder="$tt('account.inputEmail')"></u--input>
 						<u-icon name="arrow-right"></u-icon>
 					</view>
 				</u-form-item>
-				<u-form-item prop="phonenumber" label="电话号码" borderBottom>
+				<u-form-item prop="phonenumber" :label="$tt('account.phone')" borderBottom>
 					<view class="item-right" slot="right">
 						<u--input v-model="accountForm.phonenumber" clearable border="none" inputAlign="right"
-							placeholder="请输入电话号码"></u--input>
+							:placeholder="$tt('account.inputPhone')"></u--input>
 						<u-icon name="arrow-right"></u-icon>
 					</view>
 				</u-form-item>
-				<u-form-item label="创建时间" borderBottom>
+				<u-form-item :label="$tt('account.createTime')" borderBottom>
 					<view class="item-right" slot="right">
 						<u--input v-model="accountForm.createTime" clearable border="none" inputAlign="right"
-							placeholder="请输入创建时间" readonly></u--input>
+							:placeholder="$tt('account.inputCreatetime')" readonly></u--input>
 					</view>
 				</u-form-item>
-				<u-form-item label="登录ip" borderBottom>
+				<u-form-item :label="$tt('account.Ip')" borderBottom>
 					<view class="item-right" slot="right">
 						<u--input v-model="accountForm.loginIp" clearable border="none" inputAlign="right"
-							placeholder="请输入登录ip" readonly></u--input>
+							:placeholder="$tt('account.inputIP')" readonly></u--input>
 					</view>
 				</u-form-item>
-				<view style="margin-top:20px;"><u-button type="primary" text="保 存" @click="updateProfile()"></u-button>
+				<view style="margin-top:20px;"><u-button type="primary" :text="$tt('account.save')" @click="updateProfile()"></u-button>
 				</view>
 			</u--form>
 		</view>
@@ -68,7 +68,7 @@
 					nickName: {
 						type: 'string',
 						required: true,
-						message: '请输入用户昵称',
+						message: this.$tt('account.inputNickname'),
 						trigger: ['blur', 'change']
 					},
 					phonenumber: [{
@@ -76,27 +76,27 @@
 							min: 11,
 							max: 11,
 							required: true,
-							message: '请输入手机号码',
+							message: this.$tt('account.inputPhone'),
 							trigger: ['blur', 'change']
 						},
 						{
 							validator: (rule, value, callback) => {
 								return uni.$u.test.mobile(value);
 							},
-							message: '手机号码格式不正确',
+							message: this.$tt('account.incorrectPhone'),
 							trigger: ['change', 'blur']
 						}
 					],
 					email: [{
 							required: true,
-							message: '请输入邮箱',
+							message: this.$tt('account.inputEmail'),
 							trigger: ['blur', 'change']
 						},
 						{
 							validator: (rule, value, callback) => {
 								return uni.$u.test.email(value);
 							},
-							message: '邮箱号码格式不正确',
+							message: this.$tt('account.incorrectEmail'),
 							trigger: ['change', 'blur']
 						}
 					]
@@ -126,8 +126,8 @@
 			//跳转个人信息 
 			handleToAvatar () {
 				const source = {
-					album: '从手机相册选择',
-					camera: '拍照',
+					album: this.$tt('user.selectAlbum'),
+					camera: this.$tt('user.photograph'),
 				};
 				const success = ({ tempFilePaths: a, tempFiles: b }) => {
 					const image = a ? a[0] : b[0].path;
@@ -166,7 +166,7 @@
 					this.$api.account.updateProfile(params).then(res => {
 						if (res.code == 200) {
 							uni.showToast({
-								title: '保存成功',
+								title: this.$tt('common.saveSuccessful'),
 								icon: 'success',
 								success: () => {
 									uni.navigateBack()

@@ -13,17 +13,17 @@
 			<u-row>
 				<u-col :span="4">
 					<view style="width:60px;">
-						<u-tag text="功能调用" type="primary" size="mini" :plain="true" v-if="item.logType == 2"
+						<u-tag :text="$tt('log.function')" type="primary" size="mini" :plain="true" v-if="item.logType == 2"
 							customStyle="width:80px;"></u-tag>
-						<u-tag text="属性上报" type="primary" size="mini" :plain="true" v-if="item.logType == 1"
+						<u-tag :text="$tt('log.attribute')" type="primary" size="mini" :plain="true" v-if="item.logType == 1"
 							customStyle="width:80px;"></u-tag>
-						<u-tag text="事件上报" type="error" size="mini" :plain="true" v-if="item.logType == 3"
+						<u-tag :text="$tt('log.event')" type="error" size="mini" :plain="true" v-if="item.logType == 3"
 							customStyle="width:80px;"></u-tag>
-						<u-tag text="设备上线" type="success" size="mini" :plain="true" v-if="item.logType == 5"
+						<u-tag :text="$tt('log.online')" type="success" size="mini" :plain="true" v-if="item.logType == 5"
 							customStyle="width:80px;"></u-tag>
-						<u-tag text="设备离线" type="info" size="mini" :plain="true" v-if="item.logType == 6"
+						<u-tag :text="$tt('log.offline')" type="info" size="mini" :plain="true" v-if="item.logType == 6"
 							customStyle="width:80px;"></u-tag>
-						<u-tag text="设备升级" type="warning" size="mini" :plain="true" v-if="item.logType == 4"
+						<u-tag :text="$tt('log.upgrade')" type="warning" size="mini" :plain="true" v-if="item.logType == 4"
 							customStyle="width:80px;"></u-tag>
 					</view>
 				</u-col>
@@ -71,31 +71,31 @@
 			return {
 				tabsList: [{
 						id: '0',
-						name: '全部'
+						name: this.$tt('log.all')
 					},
 					{
 						id: '1',
-						name: '属性上报'
+						name: this.$tt('log.attribute')
 					},
 					{
 						id: '2',
-						name: '功能调用'
+						name: this.$tt('log.function')
 					},
 					{
 						id: '3',
-						name: '事件上报'
+						name: this.$tt('log.event')
 					},
 					{
 						id: '4',
-						name: '设备升级'
+						name: this.$tt('log.upgrade')
 					},
 					{
 						id: '5',
-						name: '设备上线'
+						name: this.$tt('log.online')
 					},
 					{
 						id: '6',
-						name: '设备离线'
+						name: this.$tt('log.offline')
 					}
 				],
 				queryParams: {
@@ -183,11 +183,11 @@
 							(eventItem.datatype.unit != undefined ? eventItem.datatype.unit : '');
 					}
 				} else if (row.logType === 4) {
-					return '设备升级';
+					return this.$tt('log.upgrade');
 				} else if (row.logType === 5) {
-					return '设备上线';
+					return this.$tt('log.online');
 				} else if (row.logType === 6) {
-					return '设备离线';
+					return this.$tt('log.offline');
 				}
 				return '';
 			},

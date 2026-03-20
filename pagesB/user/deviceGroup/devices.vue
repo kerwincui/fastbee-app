@@ -1,6 +1,6 @@
 <template>
 	<page-meta>
-		<navigation-bar title="选择设备" title-align="center" background-color="#007AFF" />
+		<navigation-bar :title="$tt('group.select')" title-align="center" background-color="#007AFF" />
 	</page-meta>
 	<view class="device-group-devices">
 		<u-sticky>
@@ -11,14 +11,14 @@
 						:actionStyle="{ backgroundColor: '#398ade', color: '#fff', padding: '0 12rpx', borderRadius: '6rpx', height: '64rpx', lineHeight: '64rpx'}"></u-search>
 				</div>
 				<div class="right-wrap">
-					<u-button @click="handleDeviceSelected()" type="success" text="保存"
+					<u-button @click="handleDeviceSelected()" type="success" :text="$tt('common.save')"
 						customStyle="width:120rpx; height: 64rpx" size="small"></u-button>
 				</div>
 			</view>
 		</u-sticky>
 
 		<view class="group-wrap">
-			<u--text lines="2" lineHeight="24" size="32rpx" text="选择设备" margin="0 20rpx 20rpx"></u--text>
+			<u--text lines="2" lineHeight="24" size="32rpx" :text="$tt('group.select')" margin="0 20rpx 20rpx"></u--text>
 			<u-checkbox-group v-model="checkBoxValue" placement="column" iconPlacement="right" :borderBottom="false">
 				<div class="item-wrap" v-for="(item, index) in dataList" :key="index">
 					<u-checkbox :customStyle="{ margin: '40rpx 20rpx 60rpx' }" :label="item.deviceName"
@@ -78,7 +78,7 @@
 					deviceIds: this.checkBoxValueOld
 				};
 				updateDeviceGroups(deviceGroup).then(response => {
-					uni.showToast({ icon: 'success', title: '设备更新成功' });
+					uni.showToast({ icon: 'success', title: this.$tt('group.update') });
 					// 返回
 					setTimeout(() => {
 						uni.navigateBack({

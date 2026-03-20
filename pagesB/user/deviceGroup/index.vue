@@ -1,5 +1,5 @@
 <template>
-	<page-meta><navigation-bar title="设备分组" title-align="center" background-color="#007AFF" /></page-meta>
+	<page-meta><navigation-bar :title="$tt('navBar.group')" title-align="center" background-color="#007AFF" /></page-meta>
 	<view class="device-group-wrap">
 		<view class="search-wrap">
 			<div class="left-wrap">
@@ -8,7 +8,7 @@
 					:actionStyle="{ backgroundColor: '#398ade', color: '#fff', padding: '0 12rpx', borderRadius: '6rpx', height: '64rpx', lineHeight: '64rpx' }"></u-search>
 			</div>
 			<div class="right-wrap">
-				<u-button @click="handleAddGrup()" type="success" text="新增" icon="plus"
+				<u-button @click="handleAddGrup()" type="success" :text="$tt('common.add')" icon="plus"
 					:customStyle="{ width:'120rpx', height: '64rpx' }" size="small"></u-button>
 			</div>
 		</view>
@@ -23,9 +23,9 @@
 				<u-col :span="6">
 					<view style="display:flex;">
 						<u-button type="success" @click="handleAddDevice(item)" size="small"
-							customStyle="width:160rpx;">添加设备</u-button>
+							:text="$tt('group.add')" customStyle="width:160rpx;"></u-button>
 						<u-button type="primary" @click="handleEdit(item)" size="small"
-							customStyle="width:12rpx;">详情</u-button>
+							:text="$tt('group.detail')" customStyle="width:12rpx;"></u-button>
 					</view>
 				</u-col>
 			</u-row>

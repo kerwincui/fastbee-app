@@ -10,7 +10,7 @@
 		{
 			"path": "pages/login/index",
 			"style": {
-				"navigationBarTitleText": "登录",
+				"navigationBarTitleText": "%navBar.login%",
 				"enablePullDownRefresh": false,
 				"navigationStyle": "custom",
 				"app-plus": {
@@ -21,37 +21,48 @@
 		{
 			"path": "pages/login/register",
 			"style": {
-				"navigationBarTitleText": "用户注册",
+				"navigationBarTitleText": "%navBar.registration%",
 				"enablePullDownRefresh": false,
+				"navigationStyle": "custom",
 				"app-plus": {
 					"bounce": "none" // 将回弹属性关掉
 				}
 			}
 		},
-		
-		
+		{
+			"path": "pages/login/smsLogin",
+			"style": {
+				"navigationBarTitleText": "%navBar.smsLogin%",
+				"enablePullDownRefresh": false,
+				"navigationStyle": "custom",
+				"app-plus": {
+					"bounce": "none" // 将回弹属性关掉
+				}
+			}
+		},
+
+
 		{
 			"path": "pages/tabBar/home/index",
 			"style": {
-				"navigationBarTitleText": "首页",
+				"navigationBarTitleText": "%navBar.home%",
 				"enablePullDownRefresh": true
 			}
 		},
-		
+
 		{
 			"path": "pages/tabBar/trend/trend",
 			"style": {
-				"navigationBarTitleText": "动态",
+				"navigationBarTitleText": "%navBar.news%",
 				"enablePullDownRefresh": false,
 				"app-plus": {
 					"bounce": "none" // 将回弹属性关掉
 				}
 			}
-
 		}, {
 			"path": "pages/tabBar/user/index",
 			"style": {
-				"navigationBarTitleText": "我的",
+				"navigationBarTitleText": "%navBar.user%",
 				"enablePullDownRefresh": false,
 				"app-plus": {
 					"bounce": "none", // 将回弹属性关掉
@@ -62,51 +73,51 @@
 		{
 			"path": "pages/common/webview/index",
 			"style": {
-				"navigationBarTitleText": "浏览网页"
+				"navigationBarTitleText": "%navBar.browse%"
 			}
 		}
 	],
 	"subPackages": [{
 		"root": "pagesA",
 		"pages": [
-			
+
 			{
 				"path": "home/device/index",
 				"meta": {
-					"title": "设备详情"
+					"title": "%navBar.deviceDetails%"
 				},
 				"style": {
-					"navigationBarTitleText": "设备详情",
+					"navigationBarTitleText": "%navBar.deviceDetails%",
 					"enablePullDownRefresh": false
 				}
 			},
 			{
 				"path": "home/device/timing/list",
 				"meta": {
-					"title": "定时列表"
+					"title": "%navBar.timedList%"
 				},
 				"style": {
-					"navigationBarTitleText": "定时列表",
+					"navigationBarTitleText": "%navBar.timedList%",
 					"enablePullDownRefresh": true
 				}
 			},
 			{
 				"path": "home/device/timing/detail",
 				"meta": {
-					"title": "定时详情"
+					"title": "%navBar.timedDetails%"
 				},
 				"style": {
-					"navigationBarTitleText": "定时详情",
+					"navigationBarTitleText": "%navBar.timedDetails%",
 					"enablePullDownRefresh": false
 				}
 			},
 			{
 				"path": "home/device/model",
 				"meta": {
-					"title": "物模列表"
+					"title": "%navBar.physicalModels%"
 				},
 				"style": {
-					"navigationBarTitleText": "物模列表",
+					"navigationBarTitleText": "%navBar.physicalModels%",
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
@@ -115,10 +126,10 @@
 			}, {
 				"path": "list/trend/trendDetail",
 				"meta": {
-					"title": "动态详情"
+					"title": "%navBar.dynamicDetails%"
 				},
 				"style": {
-					"navigationBarTitleText": "动态详情",
+					"navigationBarTitleText": "%navBar.dynamicDetails%",
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
@@ -128,20 +139,20 @@
 			{
 				"path": "list/trend/categoryTrend",
 				"meta": {
-					"title": "分类动态"
+					"title": "%navBar.classification%"
 				},
 				"style": {
-					"navigationBarTitleText": "分类动态",
+					"navigationBarTitleText": "%navBar.classification%",
 					"enablePullDownRefresh": false
 				}
 			},
 			{
 				"path": "list/home/deviceAdd",
 				"meta": {
-					"title": "添加设备"
+					"title": "%navBar.addDevice%"
 				},
 				"style": {
-					"navigationBarTitleText": "添加设备",
+					"navigationBarTitleText": "%navBar.addDevice%",
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
 					}
@@ -150,26 +161,26 @@
 			{
 				"path": "list/home/deviceRelate",
 				"meta": {
-					"title": "关联设备"
+					"title": "%navBar.associatedDevices%"
 				},
 				"style": {
-					"navigationBarTitleText": "关联设备",
+					"navigationBarTitleText": "%navBar.associatedDevices%",
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
 					}
 				}
 			}
-			
+
 		]
 	}, {
 		"root": "pagesB",
 		"pages": [{
 				"path": "user/about",
 				"meta": {
-					"title": "关于"
+					"title": "%navBar.about%"
 				},
 				"style": {
-					"navigationBarTitleText": "关于",
+					"navigationBarTitleText": "%navBar.about%",
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
@@ -179,10 +190,10 @@
 			{
 				"path": "list/user/message",
 				"meta": {
-					"title": "最新消息"
+					"title": "%navBar.latest%"
 				},
 				"style": {
-					"navigationBarTitleText": "最新消息",
+					"navigationBarTitleText": "%navBar.latest%",
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
@@ -192,10 +203,10 @@
 			{
 				"path": "list/user/messageDetail",
 				"meta": {
-					"title": "消息详情"
+					"title": "%navBar.newsDetail%"
 				},
 				"style": {
-					"navigationBarTitleText": "消息详情",
+					"navigationBarTitleText": "%navBar.newsDetail%",
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
@@ -205,25 +216,38 @@
 			{
 				"path": "list/user/setting",
 				"meta": {
-					"title": "系统设置"
+					"title": "%navBar.setting%"
 				},
 				"style": {
-					"navigationBarTitleText": "系统设置",
+					"navigationBarTitleText": "%navBar.setting%",
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
 					}
 				}
 			},
-			
-			
+
+
 			{
 				"path": "user/account",
 				"meta": {
-					"title": "账号信息"
+					"title": "%navBar.account%"
 				},
 				"style": {
-					"navigationBarTitleText": "账号信息",
+					"navigationBarTitleText": "%navBar.account%",
+					"enablePullDownRefresh": false,
+					"app-plus": {
+						"bounce": "none" // 将回弹属性关掉
+					}
+				}
+			},
+			{
+				"path": "user/language/index",
+				"meta": {
+					"title": "%navBar.language%"
+				},
+				"style": {
+					"navigationBarTitleText": "%navBar.language%",
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
@@ -233,10 +257,10 @@
 			{
 				"path": "user/resetPsd",
 				"meta": {
-					"title": "密码修改"
+					"title": "%navBar.resetPsd%"
 				},
 				"style": {
-					"navigationBarTitleText": "密码修改",
+					"navigationBarTitleText": "%navBar.resetPsd%",
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
@@ -246,10 +270,10 @@
 			{
 				"path": "user/avatar",
 				"meta": {
-					"title": "修改头像"
+					"title": "%navBar.updateAvatar%"
 				},
 				"style": {
-					"navigationBarTitleText": "修改头像",
+					"navigationBarTitleText": "%navBar.updateAvatar%",
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
@@ -259,10 +283,10 @@
 			{
 				"path": "user/secureBind",
 				"meta": {
-					"title": "解除微信绑定"
+					"title": "%navBar.unbind%"
 				},
 				"style": {
-					"navigationBarTitleText": "解除微信绑定",
+					"navigationBarTitleText": "%navBar.unbind%",
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
@@ -272,20 +296,20 @@
 			{
 				"path": "user/deviceGroup/index",
 				"meta": {
-					"title": "设备分组"
+					"title": "%navBar.group%"
 				},
 				"style": {
-					"navigationBarTitleText": "设备分组",
+					"navigationBarTitleText": "%navBar.group%",
 					"enablePullDownRefresh": true
 				}
 			},
 			{
 				"path": "user/deviceGroup/detail",
 				"meta": {
-					"title": "编辑分组"
+					"title": "%navBar.updateGroup%"
 				},
 				"style": {
-					"navigationBarTitleText": "编辑分组",
+					"navigationBarTitleText": "%navBar.updateGroup%",
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
 					}
@@ -294,14 +318,14 @@
 			{
 				"path": "user/deviceGroup/devices",
 				"meta": {
-					"title": "设备列表"
+					"title": "%navBar.subdevicelists%"
 				},
 				"style": {
-					"navigationBarTitleText": "设备列表",
+					"navigationBarTitleText": "%navBar.subdevicelists%",
 					"enablePullDownRefresh": true
 				}
 			}
-			
+
 		]
 	}, {
 		"root": "pages_player", //分包所在路径
@@ -309,7 +333,7 @@
 			{
 				"path": "list/devicePlayer",
 				"style": {
-					"navigationBarTitleText": "播放器", //页面头部标题
+					"navigationBarTitleText": "%navBar.player%", //页面头部标题
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
@@ -320,20 +344,20 @@
 			{
 				"path": "list/devicePlayerApp",
 				"style": {
-					"navigationBarTitleText": "播放器", //页面头部标题
+					"navigationBarTitleText": "%navBar.player%", //页面头部标题
 					"enablePullDownRefresh": false,
 					"app-plus": {
 						"bounce": "none" // 将回弹属性关掉
 					}
 				}
-			
+
 			}
-			
+
 		]
 	}],
 	"globalStyle": {
 		"pageOrientation": "portrait",
-		"navigationBarTitleText": "蜂信物联",
+		"navigationBarTitleText": "%common.fastbee%",
 		"navigationBarTextStyle": "white",
 		"navigationBarBackgroundColor": "#007AFF",
 		"backgroundColor": "#F8F8F8",
@@ -350,20 +374,20 @@
 				"pagePath": "pages/tabBar/home/index",
 				"iconPath": "static/home.png",
 				"selectedIconPath": "static/home_active.png",
-				"text": "首页"
+				"text": "%navBar.home%"
 			},
-			
+
 			{
 				"pagePath": "pages/tabBar/trend/trend",
 				"iconPath": "static/trend.png",
 				"selectedIconPath": "static/trend_active.png",
-				"text": "动态"
+				"text": "%navBar.news%"
 			},
 			{
 				"pagePath": "pages/tabBar/user/index",
 				"iconPath": "static/user.png",
 				"selectedIconPath": "static/user_active.png",
-				"text": "我的"
+				"text": "%navBar.user%"
 			}
 		]
 	}

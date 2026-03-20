@@ -13,11 +13,11 @@
 			<u-row>
 				<u-col :span="4">
 					<view style="width:60px;">
-						<u-tag text="服务下发" type="primary" size="mini" :plain="true" v-if="item.funType === 1"
+						<u-tag :text="$tt('log.service')" type="primary" size="mini" :plain="true" v-if="item.funType === 1"
 							customStyle="width:80px;"></u-tag>
-						<u-tag text="属性获取" type="success" size="mini" :plain="true" v-if="item.funType === 2"
+						<u-tag :text="$tt('log.acquisition')" type="success" size="mini" :plain="true" v-if="item.funType === 2"
 							customStyle="width:80px;"></u-tag>
-						<u-tag text="OTA升级" type="warning" size="mini" :plain="true" v-if="item.funType === 3"
+						<u-tag :text="$tt('log.ota')" type="warning" size="mini" :plain="true" v-if="item.funType === 3"
 							customStyle="width:80px;"></u-tag>
 					</view>
 				</u-col>
@@ -60,19 +60,19 @@
 			return {
 				tabsList: [{
 						id: '0',
-						name: '全部'
+						name: this.$tt('log.all')
 					},
 					{
 						id: '1',
-						name: '服务下发'
+						name: this.$tt('log.service')
 					},
 					{
 						id: '2',
-						name: '属性获取'
+						name: this.$tt('log.acquisition')
 					},
 					{
 						id: '3',
-						name: 'OTA升级'
+						name: this.$tt('log.ota')
 					}
 				],
 				queryParams: {

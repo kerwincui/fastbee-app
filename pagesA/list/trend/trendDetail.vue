@@ -1,5 +1,5 @@
 <template>
-	<page-meta><navigation-bar title="动态详情" title-align="center" background-color="#007AFF" /></page-meta>
+	<page-meta><navigation-bar :title="$tt('navBar.dynamicDetails')" title-align="center" background-color="#007AFF" /></page-meta>
 	<view class="container">
 		<u--text :text="trendObject.title" size="18" align="center" bold customStyle="margin-bottom:10px;color:#666;line-height:30px;"></u--text>
 		<view style="display:flex;margin-top:6px;justify-content:flex-start;">
@@ -20,7 +20,7 @@
 		</view>
 		<u-line margin="5px 0 10px"></u-line>
 		<view class="content"><rich-text :nodes="trendObject.content"></rich-text></view>
-		<view><u--text v-if="isShow" text="暂无内容..." customStyle="margin:auto;"></u--text></view>
+		<view><u--text v-if="isShow" :text="$tt('common.noContent')" customStyle="margin:auto;"></u--text></view>
 	</view>
 </template>
 
