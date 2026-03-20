@@ -326,7 +326,7 @@ page {
 	}
 
 	.copyright {
-		font-size: 24rpx;
+		font-size: 18rpx;
 		text-align: center;
 		color: #999;
 		padding: 30rpx 0 0;

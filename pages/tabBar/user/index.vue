@@ -1,133 +1,118 @@
 <template>
-	<page-meta>
-		<navigation-bar :title="$tt('user.personalCentre')" title-align="center" background-color="#007AFF" />
-	</page-meta>
-	<view class="user-wrap">
-		<u-sticky offset-top="0">
-			<view class="account-wrap">
-				<view class="left-wrap">
-					<view class="img-wrap" @click="handleToAvatar">
-						<u--image :src="avatarUrl ? avatarUrl : '/static/avatar.png'" radius="5" width="50" height="50"></u--image>
+	<view class="user-center-wrap">
+		<!-- 头部背景区域 -->
+		<view class="header-bg">
+			<view class="user-info" @click="gotoAccount()">
+				<view class="avatar-wrap">
+					<view class="avatar-ring">
+						<image :src="avatarUrl ? avatarUrl : '/static/avatar.png'" mode="aspectFill"></image>
 					</view>
-					<view class="title-wrap">
-						<view class="name-wrap" v-if="wxStatus">
-							<u-icon :label="profile.nickName" labelPos="left" labelSize="16" labelColor="#fff" space="10" bold name="/static/wechat_bind.png" size="22" color="#fff" @click="handleUnbindWeChart"></u-icon>
-						</view>
+				</view>
+				<view class="user-details">
+					<view class="nickname">
+						<text v-if="wxStatus">{{ profile.nickName ? profile.nickName : $tt('user.visitor') }}</text>
+						<u-icon v-if="wxStatus" name="/static/wechat_bind.png" size="20" color="#fff" @click="handleUnbindWeChart"></u-icon>
 						<!-- #ifdef H5-->
-						<view class="name-wrap" v-if="!wxStatus">
-							<u-icon :label="profile.nickName" labelPos="left" labelSize="16" labelColor="#fff" space="10" bold></u-icon>
-						</view>
+						<text v-if="!wxStatus">{{ profile.nickName ? profile.nickName : $tt('user.visitor') }}</text>
 						<!-- #endif -->
 						<!-- #ifdef APP-PLUS || MP-WEIXIN-->
-						<view class="name-wrap" v-if="!wxStatus">
-							<u-icon :label="profile.nickName" labelPos="left" labelSize="16" labelColor="#fff" space="10" bold name="/static/wechat_unbind.png" size="22" color="#fff" @click="handleBindWeChart"></u-icon>
-						</view>
+						<text v-if="!wxStatus">{{ profile.nickName ? profile.nickName : $tt('user.visitor') }}</text>
+						<u-icon v-if="!wxStatus && token" name="/static/wechat_unbind.png" size="20" color="#fff" @click="handleBindWeChart"></u-icon>
 						<!-- #endif -->
-						<u--text :text="$tt('user.openIOT')" color="#fff" size="12"></u--text>
 					</view>
-				</view>
-				<view class="right-wrap">
-					<u-icon name="arrow-right" color="#fff" size="20" @click="gotoAccount()"></u-icon>
+					<view class="description">{{ $tt('user.openIOT') }}</view>
 				</view>
 			</view>
-		</u-sticky>
-
-		<view class="grid-wrap">
-			<u-grid :border="false" col="3">
-				<u-grid-item>
-					<u-icon
-						name="/static/device_white.png"
-						size="25"
-						color="#fff"
-						:label="$tt('user.addDevice')"
-						labelPos="bottom"
-						labelSize="11"
-						space="10rpx"
-						@click="openTop"
-						customStyle="background-color:#f56c6c; border-radius:6rpx; padding:20rpx;"
-					></u-icon>
-				</u-grid-item>
-
-				<u-grid-item>
-					<u-icon
-						name="/static/group_white.png"
-						size="25"
-						:label="$tt('user.groupManagement')"
-						labelPos="bottom"
-						labelSize="11"
-						space="10rpx"
-						@click="gotoGroup()"
-						customStyle="background-color:#f9ae3d; border-radius:6rpx; padding:20rpx;"
-					></u-icon>
-				</u-grid-item>
-
-				<u-grid-item>
-					<u-icon
-						name="/static/simulate.png"
-						size="25"
-						color="#fff"
-						:label="$tt('user.platformMsg')"
-						labelPos="bottom"
-						labelSize="11"
-						space="10rpx"
-						@click="gotoEmulator()"
-						customStyle="background-color:#5ac725; border-radius:6rpx; padding:20rpx;"
-					></u-icon>
-				</u-grid-item>
-			</u-grid>
 		</view>
 
-		<!-- 会员升级 -->
+		<!-- 主体内容 -->
+		<view class="main-content">
+			<!-- 功能卡片 -->
+			<view class="function-card">
+				<view class="func-item" @click="openTop()">
+					<view class="func-icon" style="background: linear-gradient(135deg, #ff7676 0%, #ff5e5e 100%)">
+						<u-icon name="/static/device_white.png" size="28"></u-icon>
+					</view>
+					<text class="func-title">{{ $tt('user.addDevice') }}</text>
+				</view>
+				<view class="func-item" @click="gotoGroup()">
+					<view class="func-icon" style="background: linear-gradient(135deg, #ffa94d 0%, #ff922b 100%)">
+						<u-icon name="/static/group_white.png" size="28"></u-icon>
+					</view>
+					<text class="func-title">{{ $tt('user.groupManagement') }}</text>
+				</view>
+				<view class="func-item" @click="gotoEmulator()">
+					<view class="func-icon" style="background: linear-gradient(135deg, #69db7c 0%, #51cf66 100%)">
+						<u-icon name="/static/simulate.png" size="28"></u-icon>
+					</view>
+					<text class="func-title">{{ $tt('user.platformMsg') }}</text>
+				</view>
+			</view>
 
-		<view class="group-wrap">
-			<u-cell-group>
-				<u-cell :title="$tt('user.account')" isLink @click="gotoAccount()" size="large">
-					<u-icon slot="icon" size="20" name="account" color="#2979ff"></u-icon>
-					<text slot="value"></text>
-				</u-cell>
-				<u-cell :title="$tt('user.messages')" isLink url="/pagesB/list/user/message" size="large">
-					<u-icon slot="icon" size="20" name="email" color="#5ac725"></u-icon>
-					<u-badge slot="value" :isDot="true" type="success"></u-badge>
-				</u-cell>
-				<!-- <u-cell title="设置" isLink url="/pages/tabBarB/user/setting" size="large">
-					<u-icon slot="icon" size="20" name="setting" color="#0b969d"></u-icon>
-					<text slot="value"></text>
-				</u-cell> -->
-				<!-- <u-cell title="手机监控" isLink url="/pagesB/tabBar/user/phone" size="large">
-					<u-icon slot="icon" size="20" name="star-fill" color="#14cfa9"></u-icon>
-					<text slot="value"></text>
-				</u-cell> -->
-				<u-cell :title="$tt('user.language')" isLink @click="gotoLanguage()" size="large">
-					<u-icon slot="icon" name="/static/user/language_blue.png" size="16"></u-icon>
-					<text slot="value"></text>
-				</u-cell>
-				<u-cell :title="$tt('user.updatePassword')" isLink @click="gotoResetPsd()" size="large">
-					<u-icon slot="icon" size="20" name="lock" color="#bdbd00"></u-icon>
-					<text slot="value"></text>
-				</u-cell>
-				<u-cell :title="$tt('user.signOut')" isLink size="large" @click="handleUnsubscribe()">
-					<u-icon slot="icon" size="20" name="warning" color="#d3077b"></u-icon>
-				</u-cell>
-			</u-cell-group>
+			<!-- 列表分组 1 -->
+			<view class="list-card">
+				<view class="list-item" @click="gotoAccount()">
+					<view class="left">
+						<u-icon name="account" size="18" color="#2979ff"></u-icon>
+						<text class="text">{{ $tt('user.account') }}</text>
+					</view>
+					<u-icon name="arrow-right" size="14" color="#C0C4CC"></u-icon>
+				</view>
+				<view class="list-item" @click="gotoMessageList()">
+					<view class="left">
+						<u-icon name="email" size="18" color="#5ac725"></u-icon>
+						<text class="text">{{ $tt('user.messages') }}</text>
+					</view>
+					<u-icon name="arrow-right" size="14" color="#C0C4CC"></u-icon>
+				</view>
+				<view class="list-item" @click="gotoLanguage()">
+					<view class="left">
+						<u-icon name="/static/user/language_blue.png" size="18"></u-icon>
+						<text class="text">{{ $tt('user.language') }}</text>
+					</view>
+					<u-icon name="arrow-right" size="14" color="#C0C4CC"></u-icon>
+				</view>
+				<view class="list-item" @click="gotoResetPsd()">
+					<view class="left">
+						<u-icon name="lock" size="18" color="#bdbd00"></u-icon>
+						<text class="text">{{ $tt('user.updatePassword') }}</text>
+					</view>
+					<u-icon name="arrow-right" size="14" color="#C0C4CC"></u-icon>
+				</view>
+				<view class="list-item" @click="handleUnsubscribe()">
+					<view class="left">
+						<u-icon name="warning" size="18" color="#d3077b"></u-icon>
+						<text class="text" style="color: #ff4d4f">{{ $tt('user.signOut') }}</text>
+					</view>
+					<u-icon name="arrow-right" size="14" color="#C0C4CC"></u-icon>
+				</view>
+			</view>
+
+			<!-- 列表分组 2 -->
+			<view class="list-card">
+				<view class="list-item" @click="handleGotoAbout()">
+					<view class="left">
+						<u-icon name="info-circle" size="18" color="#0d5ce7"></u-icon>
+						<text class="text">{{ $tt('user.aboutUs') }}</text>
+					</view>
+					<u-icon name="arrow-right" size="14" color="#C0C4CC"></u-icon>
+				</view>
+				<view class="list-item" @click="handleGotoAppDownload()">
+					<view class="left">
+						<u-icon name="download" size="18" color="#0d5ce7"></u-icon>
+						<text class="text">{{ $tt('user.appDownload') }}</text>
+					</view>
+					<u-icon name="arrow-right" size="14" color="#C0C4CC"></u-icon>
+				</view>
+			</view>
+
+			<!-- 退出登录 -->
+			<view class="logout-card" @click="handleExit()">
+				<text class="logout-text">{{ $tt('user.exitAccount') }}</text>
+			</view>
 		</view>
 
-		<view class="group-wrap">
-			<u-cell-group>
-				<u-cell :title="$tt('user.aboutUs')" isLink url="/pagesB/user/about" size="large">
-					<u-icon slot="icon" size="20" name="info-circle" color="#0d5ce7"></u-icon>
-					<text slot="value"></text>
-				</u-cell>
-
-				<u-cell isLink size="large">
-					<u-link slot="title" href="https://gitee.com/kerwincui/wumei-smart/tree/master/app" :text="$tt('user.appDownload')" color="#333"></u-link>
-					<u-icon slot="icon" size="20" name="download" color="#0d5ce7"></u-icon>
-					<text slot="value"></text>
-				</u-cell>
-			</u-cell-group>
-		</view>
-
-		<view style="margin-top: 10px"><u-button :plain="true" size="large" :text="$tt('user.exitAccount')" @click="handleExit"></u-button></view>
-
+		<!-- 弹窗 -->
 		<view class="other-wrap">
 			<u-modal :show="show" :title="$tt('user.confirmExit')" :showCancelButton="true" @cancel="cancelExit" @confirm="confirmExit"></u-modal>
 			<u-popup :show="isTopShow" @close="closeTop" @open="openTop" mode="top" round="10">
@@ -209,82 +194,60 @@
 
 <script>
 import projectConfig from '@/env.config.js';
-import vipModel from '@/components/model/vip-model.vue';
 import { logout, secureBind, wechatBind } from '@/apis/modules/common';
 import { deviceRelateUser } from '@/apis/modules/device';
 
 export default {
-	components: {
-		vipModel,
-	},
 	data() {
 		return {
-			avatarUrl: '', // 头像
-			// 扫码模态窗
+			avatarUrl: '',
+			wxStatus: false,
+			token: '',
+			show: false,
+			isTopShow: false,
+			isUnsubscribe: false,
+			isBindWeChart: false,
 			modal: {
 				show: false,
 				showConfirmButton: false,
 				content: '',
 			},
-			wxStatus: false,
-			scanJson: {}, // 扫码获取的Json
-			// 退出模态窗
-			show: false,
-			isTopShow: false, // 顶部弹出层
-			isUnsubscribe: false, // 是否注销账号
-			isBindWeChart: false, // 是否绑定微信
-			isVipModel: false, // 是否会员升级
+			scanJson: {},
 		};
 	},
 	onShow() {
+		this.getToken();
 		this.getProfile();
 	},
 	methods: {
-		// 退出系统
+		getToken() {
+			this.token = uni.getStorageSync('token');
+		},
 		handleExit() {
 			this.show = true;
 		},
-		// 取消退出系统
 		cancelExit() {
 			this.show = false;
 		},
-		// 确认退出系统
 		confirmExit() {
 			logout().then(() => {
 				this.clearToken();
-				// 跳转
 				uni.reLaunch({
 					url: '/pages/login/index',
 				});
 			});
 		},
-		//移动端微信解绑
-		handleAppSecureBind() {
-			uni.navigateTo({
-				url: '/pagesB/user/secureBind',
-			});
-		},
 		gotoAccount() {
 			uni.$u.route('/pagesB/user/account');
 		},
-		// 添加设备
-		gotoAddDevice() {
-			this.isTopShow = false;
+		gotoMessageList() {
 			uni.navigateTo({
-				url: '/pagesA/list/home/deviceAdd',
+				url: '/pagesB/list/user/message',
 			});
 		},
 		gotoLanguage() {
-			//this.clearToken()
 			uni.navigateTo({
 				url: '/pagesB/user/language/index',
-			});
-		},
-		// 关联设备
-		gotoRelateDevice() {
-			this.isTopShow = false;
-			uni.navigateTo({
-				url: '/pagesA/list/home/deviceRelate',
 			});
 		},
 		gotoEmulator() {
@@ -292,23 +255,48 @@ export default {
 				url: '/pagesB/list/user/message',
 			});
 		},
-
-		//设备分组
 		gotoGroup() {
 			uni.navigateTo({
 				url: '/pagesB/user/deviceGroup/index',
 			});
 		},
-		// 清除token
+		gotoResetPsd() {
+			uni.$u.route('/pagesB/user/resetPsd');
+		},
+		handleGotoAbout() {
+			uni.navigateTo({
+				url: '/pagesB/user/about',
+			});
+		},
+		handleGotoAppDownload() {
+			// #ifdef H5
+			uni.navigateTo({
+				url: '/pagesB/user/appDownload',
+			});
+			// #endif
+			// #ifdef MP-WEIXIN
+			uni.showLoading({ title: this.$tt('variable.041-5'), mask: true });
+			setTimeout(() => {
+				uni.hideLoading();
+				uni.setClipboardData({
+					data: 'https://gitee.com/kerwincui/wumei-smart/tree/master/app',
+					success: () => {
+						uni.showToast({
+							title: this.$tt('user.copyTip'),
+							icon: 'none',
+						});
+					},
+				});
+			}, 500);
+			// #endif
+		},
 		clearToken() {
 			uni.setStorageSync('token', '');
 		},
 		getProfile() {
-			// 调用用户信息接口
 			this.$api.common
 				.getProfile()
 				.then((res) => {
-					//存储用户信息,TODO 需要调用一次，不然其他页面调用返回空
 					uni.$u.vuex('profile', res.data);
 					this.avatarUrl = this.profile.avatar && projectConfig.baseUrl + this.profile.avatar;
 					this.wxStatus = res.wxBind;
@@ -317,16 +305,24 @@ export default {
 					this.$u.toast(err.msg);
 				});
 		},
-		// 打开顶部弹窗
 		openTop() {
 			this.isTopShow = true;
 		},
-		// 关闭顶部弹窗
 		closeTop() {
 			this.isTopShow = false;
 		},
-		/***************************************扫码关联设备***********************************************/
-		// 模态窗确定
+		gotoAddDevice() {
+			this.isTopShow = false;
+			uni.navigateTo({
+				url: '/pagesA/list/home/deviceAdd',
+			});
+		},
+		gotoRelateDevice() {
+			this.isTopShow = false;
+			uni.navigateTo({
+				url: '/pagesA/list/home/deviceRelate',
+			});
+		},
 		confirm() {
 			this.cancel();
 			let form = {
@@ -338,23 +334,26 @@ export default {
 				],
 				userId: this.profile.userId,
 			};
-			deviceRelateUser(form).then((res) => {
-				if (res.code == 200) {
-					uni.showToast({
-						icon: 'success',
-						title: this.$tt('user.saveSuccess'),
-					});
-					this.isTopShow = false;
-				} else {
-					this.modal = {
-						show: true,
-						showConfirmButton: false,
-						content: this.$tt('user.occurError') + res.msg,
-					};
-				}
-			});
+			deviceRelateUser(form)
+				.then((res) => {
+					if (res.code == 200) {
+						uni.showToast({
+							icon: 'success',
+							title: this.$tt('user.saveSuccess'),
+						});
+						this.isTopShow = false;
+					} else {
+						this.modal = {
+							show: true,
+							showConfirmButton: false,
+							content: this.$tt('user.occurError') + res.msg,
+						};
+					}
+				})
+				.catch((err) => {
+					console.log(err);
+				});
 		},
-		// 模态窗取消
 		cancel() {
 			this.modal = {
 				show: false,
@@ -362,7 +361,6 @@ export default {
 				content: '',
 			};
 		},
-		// 扫码
 		openScan() {
 			// #ifndef MP-WEIXIN || APP-PLUS
 			uni.showToast({
@@ -372,19 +370,13 @@ export default {
 			return;
 			// #endif
 
-			// 允许从相机和相册扫码
 			uni.scanCode({
 				success: (res) => {
-					console.log('条码类型：' + res.scanType);
-					console.log('条码内容：' + res.result);
 					if (res.result.substr(0, 1) != '{') {
-						console.log('坑点：解析二维码后第一个位置包含一个特殊字符，大部分编译器和调试工具识别不了这个特殊字符');
 						res.result = res.result.substring(1);
 					}
-					// 解析JSON
 					try {
 						this.scanJson = JSON.parse(res.result);
-						// type=1 代表扫码关联设备
 						if (this.scanJson.type == 1) {
 							this.modal = {
 								show: true,
@@ -406,27 +398,17 @@ export default {
 				},
 			});
 		},
-		// 注销账户
 		handleUnsubscribe() {
 			this.isUnsubscribe = true;
-		},
-		//跳转密码修改
-		gotoResetPsd() {
-			/*uni.navigateTo({
-					url:"/pagesB/user/resetPsd"
-				})*/
-			uni.$u.route('/pagesB/user/resetPsd');
 		},
 		confirmUnsubscribe() {
 			logout().then(() => {
 				this.clearToken();
-				// 跳转
 				uni.reLaunch({
 					url: '/pages/login/index',
 				});
 			});
 		},
-		//跳转个人信息
 		handleToAvatar() {
 			const source = {
 				album: this.$tt('user.selectAlbum'),
@@ -462,17 +444,11 @@ export default {
 				},
 			});
 		},
-		// 开通会员
-		handleVipUpgrade() {
-			this.isVipModel = true;
-		},
-		// 解绑微信
 		handleUnbindWeChart() {
 			uni.navigateTo({
 				url: '/pagesB/user/secureBind',
 			});
 		},
-		// 绑定微信
 		handleBindWeChart() {
 			this.isBindWeChart = true;
 		},
@@ -502,7 +478,7 @@ export default {
 								if (res.code == 200) {
 									uni.showToast({
 										icon: 'none',
-										title: this.$tt('user.bindSuccess'),
+										title: that.$tt('user.bindSuccess'),
 									});
 									that.getProfile();
 								} else {
@@ -522,73 +498,176 @@ export default {
 
 <style lang="scss">
 page {
-	background: #eef3f7;
+	height: 100%;
+	background: #f5f6f7;
 }
+</style>
 
-.user-wrap {
-	padding-bottom: 200rpx;
-	background: #eef3f7;
+<style lang="scss" scoped>
+.user-center-wrap {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
 
-	.account-wrap {
-		display: flex;
-		flex-direction: row;
-		background-color: #007aff;
-		align-items: center;
-		justify-content: space-between;
+	.header-bg {
+		// #ifdef MP-WEIXIN || APP-PLUS
+		padding-top: calc(var(--status-bar-height) - 25rpx);
+		// #endif
+		position: relative;
+		min-height: 19.92rem;
+		background-color: #3378fe;
+		background-size: 100% 100%;
+		background-image: url('@/static/common/bg.png');
+		z-index: 0;
 
-		.left-wrap {
-			flex: 1;
+		.user-info {
+			position: absolute;
+			top: 2.586rem;
+			left: 0;
+			right: 0;
+			padding: 0 60rpx;
 			display: flex;
 			flex-direction: row;
-			align-items: center;
-			padding: 20px;
+			z-index: 1;
 
-			.img-wrap {
+			.avatar-wrap {
+				width: 172rpx;
+				height: 168rpx;
+				flex-shrink: 0;
+
+				.avatar-ring {
+					width: 172rpx;
+					height: 168rpx;
+					background: rgba(255, 255, 255, 0.2);
+					padding: 10rpx;
+					border-radius: 50%;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					box-sizing: border-box;
+					image {
+						width: 152rpx;
+						height: 152rpx;
+						border: 1px solid #ffffff;
+						border-radius: 50%;
+					}
+				}
 			}
 
-			.title-wrap {
+			.user-details {
+				flex: 1;
+				margin: 10rpx 0 0 30rpx;
+
+				.nickname {
+					display: flex;
+					align-items: center;
+					font-size: 36rpx;
+					font-weight: 600;
+					color: #fff;
+					margin-bottom: 12rpx;
+
+					.wechat-icon {
+						margin-left: 12rpx;
+					}
+				}
+
+				.description {
+					font-size: 26rpx;
+					color: rgba(255, 255, 255, 0.85);
+				}
+			}
+		}
+	}
+
+	.main-content {
+		flex: 1;
+		background: #f1f3f9;
+		margin-top: -9.653rem;
+		z-index: 1;
+		border-top-left-radius: 10px;
+		border-top-right-radius: 10px;
+		padding: 36rpx;
+
+		.function-card {
+			margin-top: -2.186rem;
+			padding: 36rpx;
+			box-sizing: border-box;
+			height: 190rpx;
+			width: 100%;
+			background: #ffffff;
+			border-radius: 10px 10px 10px 10px;
+			display: flex;
+			justify-content: space-around;
+			align-items: center;
+			text-align: center;
+
+			.func-item {
 				display: flex;
 				flex-direction: column;
-				margin-left: 24rpx;
+				align-items: center;
 
-				.name-wrap {
-					flex: 1;
+				.func-icon {
+					width: 100rpx;
+					height: 100rpx;
+					background: #f5f6f7;
+					border-radius: 20rpx;
 					display: flex;
-					flex-direction: row;
-					margin-bottom: 15rpx;
+					align-items: center;
+					justify-content: center;
+					margin-bottom: 16rpx;
+				}
+
+				.func-title {
+					font-size: 24rpx;
+					color: #333;
+					text-align: center;
 				}
 			}
 		}
 
-		.right-wrap {
-			padding: 40rpx;
-		}
-	}
+		.list-card {
+			background: #fff;
+			border-radius: 24rpx;
+			padding: 0 30rpx;
+			margin: 30rpx 0;
+			box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
 
-	.grid-wrap {
-		background-color: #ffffff;
-		padding: 40rpx;
-	}
+			.list-item {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 30rpx 0;
+				border-bottom: 1rpx solid #f0f1f3;
 
-	.vip-wrap {
-		margin: 20rpx 0;
+				&:last-child {
+					border-bottom: none;
+				}
 
-		.vip {
-			display: flex;
-			flex-direction: row;
-			padding: 20rpx 40rpx;
-			align-items: center;
-			background-color: #ffffff;
+				.left {
+					display: flex;
+					align-items: center;
 
-			.left {
-				flex: 1;
+					.text {
+						font-size: 28rpx;
+						color: #333;
+						margin-left: 24rpx;
+					}
+				}
 			}
 		}
-	}
 
-	.group-wrap {
-		background-color: #ffffff;
-		margin-top: 20rpx;
+		.logout-card {
+			background: #fff;
+			border-radius: 24rpx;
+			padding: 20rpx;
+			text-align: center;
+			box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+
+			.logout-text {
+				font-size: 30rpx;
+				color: #333;
+			}
+		}
 	}
 
 	.other-wrap {
