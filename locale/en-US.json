@@ -6,7 +6,7 @@
 	"navBar.registration": "User Registration",
 	"navBar.loginBinding": "User Login Binding",
 	"navBar.registrationBinding": "User Registration Binding",
-	"navBar.smsBogin": "SMS Login",
+	"navBar.smsLogin": "SMS Login",
 	"navBar.home": "Home",
 	"navBar.scene": "Scene",
 	"navBar.alert": "Alert",
