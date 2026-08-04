@@ -5,7 +5,7 @@
 	"navBar.registration": "用户注册",
 	"navBar.loginBinding": "用户登录绑定",
 	"navBar.registrationBinding": "用户注册绑定",
-	"navBar.smsBogin": "短信登录",
+	"navBar.smsLogin": "短信登录",
 	"navBar.home": "首页",
 	"navBar.scene": "场景",
 	"navBar.alert": "告警",
